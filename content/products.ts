@@ -1019,18 +1019,18 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       },
       {
         icon: 'wave',
-        title: 'Heart you do not think about',
-        text: 'EPA supports normal cholesterol and triglyceride metabolism and a normal, healthy heartbeat.*',
+        title: 'Steady, not stimulated',
+        text: 'Where DHA is the structural half, EPA is the signalling half — supporting normal brain function and a balanced mood. No peak, nothing to come down from.*',
       },
       {
         icon: 'orbit',
-        title: 'Eyes that hold up',
-        text: 'DHA concentrates in retinal tissue, supporting normal vision at every stage of life.*',
+        title: 'Memory that holds',
+        text: 'DHA concentrates in grey matter — the tissue memory and learning run on. Keeping it supplied supports normal cognitive function as you age.*',
       },
       {
         icon: 'circles',
         title: 'The gap in almost every diet',
-        text: 'EPA and DHA come almost entirely from oily fish. Eat it rarely and there is no other meaningful source.',
+        text: 'EPA and DHA come almost entirely from oily fish. Eat it rarely and your brain is rebuilding itself with whatever is left over.',
       },
     ],
     ritual: {
@@ -1068,12 +1068,12 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         {
           claim: 'DHA is structural, not stimulant',
           detail:
-            'A primary fatty acid in neuronal and retinal membranes, supporting normal brain function and vision at every life stage.*',
+            'A primary fatty acid in neuronal membranes and the most abundant omega-3 in grey matter, supporting normal brain function at every life stage.*',
         },
         {
-          claim: 'EPA works on the cardiovascular side',
+          claim: 'EPA and DHA do different jobs',
           detail:
-            'It supports normal cholesterol and triglyceride metabolism and the maintenance of a normal heartbeat.*',
+            'DHA is the structural half, built into brain tissue. EPA is the signalling half, supporting normal brain function and a balanced mood.*',
         },
         {
           claim: 'Oxidation is the real quality question',

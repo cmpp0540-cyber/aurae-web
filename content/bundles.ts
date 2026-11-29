@@ -54,20 +54,20 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
     contains: ['ashwagandha-plus', 'reishi-relax-gummies'],
     badge: null,
     synergy: {
-      headline: 'One holds the floor. One catches the spikes.',
-      body: 'Stress does not arrive evenly. There is the background level you carry all week, and there are the afternoons that go sideways. Most supplements pick one of those and ignore the other.',
+      headline: 'Stress has two shapes. Most supplements only answer one.',
+      body: 'There is the weight you have been carrying since Monday — the one that shortens your patience and wakes you at four in the morning. And there is 3:40pm on a Thursday, when everything lands at once and you still have two hours to go. A formula built for the first does nothing for the second.',
       points: [
         {
-          title: 'Baseline',
-          text: 'CALM works on the background level. KSM-66 ashwagandha at 600mg with D3, B6, B12 and four botanicals — taken daily, it lowers the floor you are starting from.*',
+          title: 'Lower the cortisol floor',
+          text: 'CALM answers the first. KSM-66 ashwagandha at 600mg — a full clinical-range dose — with D3, B6 and B12 to support a normal cortisol response and the nervous-system pathways that chronic stress draws down.*',
         },
         {
-          title: 'In the moment',
-          text: 'STILL is for the spike. Reishi at 200mg with L-theanine and three calming botanicals, chewed at your desk when the day tightens, with no water and no wait.*',
+          title: 'Relaxed focus, not fog',
+          text: 'STILL answers the second, and this is the part most calming products get wrong. Reishi settles the body; L-theanine, the amino acid in green tea, is associated with relaxed alertness — attention that holds while the tension drops. Calm that can still think.*',
         },
         {
-          title: 'Neither one sedates',
-          text: 'That is the constraint both formulas were built around. No melatonin anywhere in this ritual — you stay clear-headed, which is the only version of calm that is any use before four in the afternoon.',
+          title: 'Nothing here sedates you',
+          text: 'No melatonin, no hypnotics, nowhere in this ritual. That was the constraint both formulas were built around, because calm you have to sleep off is no use at all on a Thursday afternoon.',
         },
       ],
     },
@@ -78,20 +78,14 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
         {
           time: 'Morning',
           handle: 'ashwagandha-plus',
-          dose: 'Two capsules',
-          why: 'With breakfast. CALM works on the whole day, so it goes in before the day starts rather than after it has already gone wrong.',
+          dose: 'Two capsules with a meal',
+          why: 'With breakfast. CALM works across the whole day, so it goes in before the day starts rather than after it has already gone wrong.',
         },
         {
           time: 'When the day tightens',
           handle: 'reishi-relax-gummies',
           dose: 'One gummy',
-          why: 'Mid-afternoon for most women. The full 200mg of reishi is in a single gummy, so one is a real dose — chew it, no water needed.',
-        },
-        {
-          time: 'Evening, if you want it',
-          handle: 'reishi-relax-gummies',
-          dose: 'A second gummy',
-          why: 'An hour before you want to wind down. Two a day is the ceiling; most women find one is enough once CALM has settled the baseline.',
+          why: 'Mid-afternoon for most women, or an hour before you want to wind down. The full 200mg of reishi is in a single gummy, so one is the dose — chew it, no water needed.',
         },
       ],
     },
@@ -273,7 +267,7 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
         },
         {
           title: 'Membranes',
-          text: 'VITAL supplies EPA 180mg and DHA 120mg — the structural fats your brain, eyes and cardiovascular system are built from.*',
+          text: 'VITAL supplies EPA 180mg and DHA 120mg — the structural fats your brain is built from, and the pair behind normal cognitive function.*',
         },
         {
           title: 'Defence',

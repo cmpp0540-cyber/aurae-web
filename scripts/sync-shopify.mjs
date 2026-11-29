@@ -44,7 +44,12 @@ const DOMAIN = (process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || '')
 const TOKEN = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN || '';
 const VERSION = process.env.SHOPIFY_API_VERSION || '2025-07';
 
-const BUNDLE_HANDLES = ['the-glow-ritual', 'the-calm-sleep-ritual', 'the-full-aurae-ritual'];
+const BUNDLE_HANDLES = [
+  'the-glow-ritual',
+  'the-unwind-ritual',
+  'the-gut-ritual',
+  'the-full-aurae-ritual',
+];
 
 if (!DOMAIN || !TOKEN) {
   console.error(

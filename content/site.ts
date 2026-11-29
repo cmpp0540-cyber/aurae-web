@@ -578,91 +578,67 @@ export const SITE_FAQS: Faq[] = [
 ];
 
 /**
- * The four benefit bullets shown on each landing-page product card, plus the
- * accent palette for that card. Keyed by Shopify handle.
+ * What each landing-page product card says, keyed by Shopify handle.
+ *
+ * `line` is ONE short benefit phrase — the whole claim for that product in a
+ * few words. It replaced a four-bullet list: four cards of four bullets each
+ * turned the products section into a wall of text nobody read, and a shopper
+ * scanning a row of cards wants to know what a product is FOR, not everything
+ * it does. The detail lives on the product page.
+ *
+ * Keep them to four or five words, in the same grammatical shape, so the row
+ * of cards reads as a set. They carry the FDA asterisk, which the card adds.
  */
 export const PRODUCT_CARD: Record<
   string,
-  { accent: AccentKey; shortName: string; benefits: string[] }
+  { accent: AccentKey; shortName: string; hook: string; line: string }
 > = {
   'probiotic-40-billion-with-prebiotics': {
     accent: 'flora',
     shortName: 'Flora',
-    benefits: [
-      'Daily gut balance',
-      'Eases bloating & irregularity',
-      'Supports natural immunity',
-      'Prebiotics feed the cultures',
-    ],
+    hook: 'Daily gut reset',
+    line: 'Gut balance & immunity',
   },
   'digestive-enzyme-pro-blend': {
     accent: 'release',
     shortName: 'Release',
-    benefits: [
-      'Lighter after a heavy meal',
-      'Breaks down protein, fat & carbs',
-      'Absorb more from your food',
-      'Easier on beans & dairy',
-    ],
+    hook: 'Built for heavy meals',
+    line: 'Digestion & bloating support',
   },
   'omega-3-epa-180mg-dha-120mg': {
     accent: 'vital',
     shortName: 'Vital',
-    benefits: [
-      'Sharper, steadier thinking',
-      'Heart & circulation support',
-      'Supports healthy vision',
-      'Essential fats most diets miss',
-    ],
+    hook: 'The everyday omega-3',
+    line: 'Brain, memory & focus support',
   },
   'reishi-relax-gummies': {
     accent: 'sleep',
     shortName: 'Still',
-    benefits: [
-      'Calm without the drowsiness',
-      'Takes the edge off stress',
-      'A clearer head under pressure',
-      'No melatonin, non-habit forming',
-    ],
+    hook: 'Calm, in a gummy',
+    line: 'Relaxed focus & stress relief',
   },
   'grass-fed-hydrolyzed-collagen-peptides': {
     accent: 'glow',
     shortName: 'Glow',
-    benefits: [
-      'Plump, radiant skin from within',
-      'Stronger hair & nails',
-      'Joint & tendon support',
-      'Boosts natural collagen synthesis',
-    ],
+    hook: 'Beauty collagen, daily',
+    line: 'Skin, hair, nails & joints',
   },
   'ashwagandha-plus': {
     accent: 'calm',
     shortName: 'Calm',
-    benefits: [
-      'Reduces stress & cortisol',
-      'Boosts daily energy & vitality',
-      'Sharper mental clarity',
-      'Supports immune & nervous system',
-    ],
+    hook: 'The stress adaptogen',
+    line: 'Stress support & mental clarity',
   },
   'resveratrol-50-600mg': {
     accent: 'radiance',
     shortName: 'Radiance',
-    benefits: [
-      'Powerful anti-aging antioxidant',
-      'Supports cardiovascular health',
-      'Brain & cognitive support',
-      'Activates longevity genes (SIRT1)',
-    ],
+    hook: 'Age well, cell by cell',
+    line: 'Antioxidant & longevity support',
   },
   nad: {
     accent: 'renewal',
     shortName: 'Renewal',
-    benefits: [
-      'Steady, all-day cellular energy',
-      'Supports DNA & cellular repair',
-      'Sharper focus & memory',
-      'Promotes healthy aging from within',
-    ],
+    hook: '3-in-1 longevity stack',
+    line: 'Cellular energy & healthy aging',
   },
 };
