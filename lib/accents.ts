@@ -29,6 +29,14 @@ export type Accent = {
   dot: string;
   /** Raw hex, for inline SVG strokes. */
   hex: string;
+  /**
+   * Pale wash for a control that should carry the product's own colour —
+   * the Shop pill on the product card. This is the LIGHT stop of
+   * imageGradient, so the button and the panel above it are the same hue.
+   * Every one of these clears 9:1 against espresso text; the dark stops do
+   * not, which is why this is its own field and not `dot`.
+   */
+  soft: string;
   /** The two stops behind this accent's imagery, reused for blur placeholders. */
   blur: [from: string, to: string];
 };
@@ -36,6 +44,7 @@ export type Accent = {
 export const ACCENTS: Record<AccentKey, Accent> = {
   glow: {
     key: 'glow',
+    soft: 'bg-[#FFE5D9]',
     imageGradient: 'bg-[linear-gradient(135deg,#FFE5D9,#FFA9A3)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFF8F0_0%,#FFE5D9_100%)]',
     chip: 'bg-blush text-coral',
@@ -45,6 +54,7 @@ export const ACCENTS: Record<AccentKey, Accent> = {
   },
   calm: {
     key: 'calm',
+    soft: 'bg-[#E8D5F0]',
     imageGradient: 'bg-[linear-gradient(135deg,#E8D5F0,#D4A5D4)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFF8F0_0%,#F1E4F6_100%)]',
     chip: 'bg-[#F1E4F6] text-[#8E5B94]',
@@ -54,6 +64,7 @@ export const ACCENTS: Record<AccentKey, Accent> = {
   },
   sleep: {
     key: 'sleep',
+    soft: 'bg-[#D5E8F2]',
     imageGradient: 'bg-[linear-gradient(135deg,#D5E8F2,#A8D8F0)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFF8F0_0%,#E2F1F9_100%)]',
     chip: 'bg-[#E2F1F9] text-[#3E7C99]',
@@ -63,6 +74,7 @@ export const ACCENTS: Record<AccentKey, Accent> = {
   },
   radiance: {
     key: 'radiance',
+    soft: 'bg-[#FFEBD6]',
     imageGradient: 'bg-[linear-gradient(135deg,#FFE5D9,#FFB366)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFF8F0_0%,#FFEBD6_100%)]',
     chip: 'bg-[#FFEBD6] text-[#B96F1F]',
@@ -72,6 +84,7 @@ export const ACCENTS: Record<AccentKey, Accent> = {
   },
   renewal: {
     key: 'renewal',
+    soft: 'bg-[#D5E8DD]',
     imageGradient: 'bg-[linear-gradient(135deg,#D5E8DD,#B8D4C8)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFF8F0_0%,#E3F1EA_100%)]',
     chip: 'bg-[#E3F1EA] text-[#3F7A61]',
@@ -81,6 +94,7 @@ export const ACCENTS: Record<AccentKey, Accent> = {
   },
   flora: {
     key: 'flora',
+    soft: 'bg-[#F7EBD2]',
     imageGradient: 'bg-[linear-gradient(135deg,#F7EBD2,#C9A3CE)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFF8F0_0%,#F3E8EF_100%)]',
     chip: 'bg-[#F6EDDC] text-[#8A6A8E]',
@@ -90,6 +104,7 @@ export const ACCENTS: Record<AccentKey, Accent> = {
   },
   release: {
     key: 'release',
+    soft: 'bg-[#FBD9C4]',
     imageGradient: 'bg-[linear-gradient(135deg,#FBD9C4,#B98BC9)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFF8F0_0%,#F4E7F0_100%)]',
     chip: 'bg-[#F6E6EE] text-[#8E4F7A]',
@@ -99,6 +114,7 @@ export const ACCENTS: Record<AccentKey, Accent> = {
   },
   vital: {
     key: 'vital',
+    soft: 'bg-[#D7E9F4]',
     imageGradient: 'bg-[linear-gradient(135deg,#D7E9F4,#6FA8C9)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFF8F0_0%,#E2F0F7_100%)]',
     chip: 'bg-[#E2F0F7] text-[#2F6A8C]',
@@ -108,6 +124,7 @@ export const ACCENTS: Record<AccentKey, Accent> = {
   },
   ritual: {
     key: 'ritual',
+    soft: 'bg-[#FFE5D9]',
     imageGradient: 'bg-[linear-gradient(135deg,#FFE5D9,#FFD66B)]',
     sectionGradient: 'bg-[linear-gradient(180deg,#FFE5D9_0%,#FFF8F0_100%)]',
     chip: 'bg-sun/30 text-espresso',

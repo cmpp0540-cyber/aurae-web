@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { PRODUCT_CARD } from '@/content/site';
 import { accentFor } from '@/lib/accents';
-import { formatPrice, subscribeLabel, subscribePrice } from '@/lib/format';
+import { formatPrice, subscribePrice } from '@/lib/format';
 import type { AuraeProduct } from '@/lib/types';
 import Reveal from '@/components/ui/Reveal';
 import SmartImage from '@/components/ui/SmartImage';
@@ -11,32 +11,34 @@ type Props = { product: AuraeProduct; index?: number };
 /**
  * A product card in the shop row.
  *
- * FOUR LINES, EACH SAYING SOMETHING THE OTHERS DON'T. That constraint is the
- * whole design, and it is what the previous version kept breaking:
+ * NO FRAME, NO CARD BACKGROUND, LEFT ALIGNED. The previous version centred
+ * five lines inside a coral outline on a cream page, which is the visual
+ * language of a wedding invitation rather than a premium supplement brand.
+ * The structure here comes from the photograph — a full-width tinted panel —
+ * and from the left margin every line shares. Both are load-bearing: put the
+ * outline back, or re-centre the text, and the row goes back to reading like
+ * a template.
  *
- *   RENEWAL                               brand name
- *   NAD+ 500MG + QUERCETIN + RESVERATROL  what is in it   (Shopify cardIngredient)
- *   3-in-1 longevity stack                why you'd pick it  (PRODUCT_CARD.hook)
- *   Cellular energy & healthy aging*      what it supports   (PRODUCT_CARD.line)
+ * ONE ACCENT, SPENT ONCE. Coral used to carry the name, the formula, the hook
+ * AND the price, so nothing stood out. Type is espresso throughout now and the
+ * product's colour appears in exactly one place: the Shop pill, washed in that
+ * product's own accent. That is also what keeps eight cards from looking
+ * stamped — the row picks up peach, lavender, blue and green as it scrolls.
  *
- * Two things used to sit here and were removed on purpose:
+ * Four text levels, each a different job:
  *
- *  · The `cardDetail` metafield. It is written inconsistently in Shopify —
- *    secondary INGREDIENTS on five products ("+ Bromelain · Papain …") but
- *    BENEFITS on RENEWAL, GLOW and RADIANCE ("· cellular energy · cognitive
- *    support"), which collided word-for-word with the benefit line below it.
- *    The actives are already named in cardIngredient and the full list is on
- *    the product page, so the card doesn't need a fifth line to carry it.
+ *   Glow                                  the name        (PRODUCT_CARD.shortName)
+ *   GRASS-FED COLLAGEN TYPES 1 & 3        what is in it   (Shopify cardIngredient)
+ *   Skin, hair, nails & joints*           what it does    (PRODUCT_CARD.line)
+ *   $39.90                                what it costs
  *
- * The productType chip over the image stays. It does overlap the benefit
- * line on five of the eight products — "Cellular Energy" sitting above
- * "Cellular energy & healthy aging" — so if that ever grates, the fix is to
- * reword PRODUCT_CARD.line away from the chip, not to drop the chip.
+ * The name is sentence case from shortName, not the uppercase product.title.
+ * At 21px in the display face, caps made the longest names collide with the
+ * spec line under them.
  *
- * No `min-h` reservations on the text blocks. They were there to line the
- * prices up across the row, but they bought that alignment with a visible gap
- * under every short line. `mt-auto` on the price block does the same job and
- * pools the slack in one place, below the copy, where it reads as padding.
+ * PRODUCT_CARD.hook ("Beauty collagen, daily") is not rendered here. It was a
+ * fifth line saying roughly what the benefit line says, and cutting it is most
+ * of why this card reads calmer. It stays in content/site.ts.
  */
 export default function ProductCard({ product, index = 0 }: Props) {
   const card = PRODUCT_CARD[product.handle];
@@ -45,20 +47,11 @@ export default function ProductCard({ product, index = 0 }: Props) {
   const href = `/product/${product.handle}`;
 
   return (
-    <Reveal
-      as="article"
-      className="group flex flex-col rounded-[18px] border border-coral/25 bg-cream p-3 text-center transition-all duration-300 ease-aurae hover:-translate-y-1 hover:border-coral/45 hover:shadow-card sm:p-4"
-      delay={index * 70}
-    >
-      {/* The frame sits outside the image, as on the bundle cards, so the
-          photograph is a panel within the card rather than its top edge. */}
+    <Reveal as="article" className="group flex h-full flex-col" delay={index * 70}>
       <Link
         href={href}
-        // Capped and centred rather than edge to edge, which is what the
-        // bundle cards do. It takes ~75px off the card without cropping the
-        // photograph — raise max-w for a bigger image and a taller card.
         className={[
-          'relative mx-auto block aspect-square w-full max-w-[210px] overflow-hidden rounded-2xl',
+          'relative block aspect-square overflow-hidden rounded-[20px]',
           accent.imageGradient,
         ].join(' ')}
       >
@@ -70,63 +63,67 @@ export default function ProductCard({ product, index = 0 }: Props) {
             fill
             // The first two cards sit above the fold on most screens.
             priority={index < 2}
-            quality={74}
-            sizes="210px"
-            imgClassName="object-cover transition-transform duration-700 ease-aurae group-hover:scale-[1.05]"
+            quality={78}
+            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 300px"
+            imgClassName="object-cover transition-transform duration-700 ease-aurae group-hover:scale-[1.04]"
           />
         ) : null}
-        <span className="absolute left-2.5 top-2.5 rounded-full bg-cream/85 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-espresso backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-full bg-cream/85 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-espresso backdrop-blur">
           {product.productType}
         </span>
       </Link>
 
-      <div className="flex flex-1 flex-col px-1 pt-3.5">
+      <div className="flex flex-1 flex-col pt-[18px]">
         <Link href={href}>
-          <h3 className="font-display text-[13px] font-bold uppercase tracking-[0.2em] text-coral">
-            {product.title}
+          <h3 className="font-display text-[21px] font-semibold leading-[1.1] text-espresso transition-colors duration-300 group-hover:text-coral">
+            {card?.shortName ?? product.title}
           </h3>
-          {/* line-clamp-2 caps the longest formula (RENEWAL) at two lines so
-              one product can't push the whole row taller. */}
-          <p className="mt-2 line-clamp-2 font-display text-[14.5px] font-semibold leading-snug text-espresso transition-colors duration-300 group-hover:text-coral">
-            {product.metafields.cardIngredient ?? product.title}
-          </p>
         </Link>
 
-        {/* The hook. Display italic in coral is the same treatment the bundle
-            cards give their tagline, which is what ties the two card types
-            together into one set. */}
-        {card?.hook ? (
-          <p className="mt-2 font-display text-[14px] italic leading-snug text-coral">
-            {card.hook}
+        {/* The spec line stays in the caps Shopify stores it in. These strings
+            carry trademarks, units and initialisms — KSM-66, NAD+, EPA 180MG,
+            40 BILLION CFU — so lowercasing them in CSS would damage them. At
+            11px in grey it reads as a spec stamp rather than a second headline. */}
+        {product.metafields.cardIngredient ? (
+          <p className="mt-2 text-[11px] leading-snug tracking-[0.05em] text-espresso/45">
+            {product.metafields.cardIngredient}
           </p>
         ) : null}
 
         {card?.line ? (
-          <p className="mt-1 text-[11px] leading-snug text-espresso/55">{card.line}*</p>
+          <p className="mt-2 text-[13.5px] leading-[1.45] text-espresso/75">{card.line}*</p>
         ) : null}
 
-        <div className="mt-auto pt-3.5">
-          <p className="font-display text-[20px] font-bold text-coral">
-            {formatPrice(product.price, product.currency)}
-          </p>
-          <p className="mt-0.5 text-[10.5px] tracking-[0.08em] text-espresso/55">
-            {formatPrice(subscribePrice(product.price), product.currency)} SUBSCRIBE &amp; SAVE{' '}
-            {subscribeLabel()}
-          </p>
+        {/* mt-auto pins this row to the bottom so prices line up across a row
+            of cards whose copy runs to different lengths.
 
-          {/* Espresso, not the announcement bar's true black — tried both,
-              and the warm dark sits better against cream.
+            That alignment is also the one thing still putting air above the
+            price: the rail stretches every card to the tallest, so a product
+            whose spec line fits on one line (GLOW) carries the slack that a
+            two-line one (RENEWAL) spends on type. Dropping `mt-auto` would
+            close it and leave the prices on a ragged line instead. */}
+        <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+          <div>
+            <p className="font-display text-[19px] font-semibold leading-none text-espresso">
+              {formatPrice(product.price, product.currency)}
+            </p>
+            <p className="mt-1.5 text-[10px] leading-none text-espresso/50">
+              {formatPrice(subscribePrice(product.price), product.currency)} subscribe &amp; save
+            </p>
+          </div>
 
-              The hover goes to coral with ESPRESSO text, not ivory. Ivory on
-              coral is 2.7:1 and fails AA for body-size text; coral on espresso
-              is 4.95:1 and passes. The px/py override .btn's roomier padding,
-              which would make the card taller than the underline link this
-              replaced. */}
+          {/* Espresso on every one of the accent washes clears 9:1. The hover
+              flips to solid espresso rather than coral, which would drop to
+              2.7:1 against this label. */}
           <Link
             href={href}
-            className="btn mt-3.5 w-full rounded-full bg-espresso px-5 py-[13px] text-ivory hover:bg-coral hover:text-espresso"
+            className={[
+              'shrink-0 rounded-full px-5 py-3 text-[11px] font-semibold tracking-[0.1em] text-espresso',
+              'transition-colors duration-300 hover:bg-espresso hover:text-ivory',
+              accent.soft,
+            ].join(' ')}
           >
-            Shop Product
+            Shop
           </Link>
         </div>
       </div>

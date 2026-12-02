@@ -5,7 +5,19 @@ import ProductCarousel from './ProductCarousel';
 
 export default function ProductsSection({ products }: { products: AuraeProduct[] }) {
   return (
-    <section id="shop" className="section-y scroll-mt-24 bg-cream">
+        // The hero's last band is #F3D9CE–#F6DFD5, and this section used to open
+    // on flat cream (#FFF8F0) — a hard seam right under the fold, the one
+    // place on the page where the background jumps instead of drifting. It
+    // now starts on the hero's own tone and resolves into cream by 55%, which
+    // is above the first card, so the products still sit on a calm ground.
+    //
+    // Every other join on the page already lines up: bundles ends on #FFE5D9
+    // and the next section opens on it, testimonials closes on #FFF1E8 against
+    // the FAQ's cream. Only this one needed the bridge.
+    <section
+      id="shop"
+      className="section-y scroll-mt-24 bg-[linear-gradient(180deg,#F4DBD0_0%,#FFF8F0_55%)]"
+    >
       <div className="shell">
         {/* The subtitle used to be the eight pillar phrases ("Gut balance ·
             Radiant skin · …"), which were the same eight strings as the
@@ -29,7 +41,7 @@ export default function ProductsSection({ products }: { products: AuraeProduct[]
 
         <ProductCarousel products={products} />
 
-        <p className="mx-auto mt-5 max-w-[760px] text-center text-[12px] leading-relaxed text-espresso/50">
+        <p className="mx-auto mt-6 max-w-[620px] text-center text-[10px] leading-relaxed text-espresso/45">
           *These statements have not been evaluated by the Food and Drug Administration. This
           product is not intended to diagnose, treat, cure, or prevent any disease.
         </p>

@@ -34,6 +34,8 @@ export function useRail({ count, loop }: Options) {
   const settle = useRef<number | null>(null);
   const [atStart, setAtStart] = useState(!loop);
   const [atEnd, setAtEnd] = useState(false);
+  /** Which real item is in view, 0-based, already folded back through `count`. */
+  const [active, setActive] = useState(0);
 
   const pitch = useCallback(() => {
     const el = trackRef.current;
@@ -42,6 +44,14 @@ export function useRail({ count, loop }: Options) {
     const sameCardNextCopy = el.children[count] as HTMLElement;
     return sameCardNextCopy.offsetLeft - first.offsetLeft;
   }, [count]);
+
+  const cardStep = useCallback(() => {
+    const el = trackRef.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return 0;
+    const gap = Number.parseFloat(getComputedStyle(el).columnGap) || 0;
+    return first.offsetWidth + gap;
+  }, []);
 
   const toMiddleCopy = useCallback(() => {
     const el = trackRef.current;
@@ -95,6 +105,59 @@ export function useRail({ count, loop }: Options) {
     };
   }, [loop, pitch, toMiddleCopy]);
 
+  /**
+   * The active card, for the dots under the rail.
+   *
+   * Taken modulo `count` because a looping rail renders the list three times:
+   * the seventh element of the track and the fifteenth are the same product,
+   * and the dots have to light the same lamp for both. Reading the scroll
+   * position is also what keeps the dots honest when someone swipes — there
+   * is no "current slide" to own, only where the scrollport happens to be.
+   */
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const s = cardStep();
+      if (s <= 0) return;
+      const i = Math.round(el.scrollLeft / s);
+      setActive(((i % count) + count) % count);
+    };
+    const onScroll = () => {
+      // rAF-throttled: a scroll fires far more often than the dots can change.
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    sync();
+    el.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      el.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [cardStep, count]);
+
+  /** Jump to a card by index — what a dot does when tapped. */
+  const goTo = useCallback(
+    (index: number) => {
+      const el = trackRef.current;
+      const s = cardStep();
+      if (!el || s <= 0) return;
+      const current = ((Math.round(el.scrollLeft / s) % count) + count) % count;
+      let delta = index - current;
+      // On a looping rail the copies either side are identical, so going the
+      // short way round is both shorter and indistinguishable.
+      if (loop) {
+        if (delta > count / 2) delta -= count;
+        if (delta < -count / 2) delta += count;
+      }
+      el.scrollBy({ left: delta * s, behavior: 'smooth' });
+    },
+    [cardStep, count, loop],
+  );
+
   const step = useCallback((direction: 1 | -1) => {
     const el = trackRef.current;
     if (!el) return;
@@ -105,7 +168,7 @@ export function useRail({ count, loop }: Options) {
     el.scrollBy({ left: amount * direction, behavior: 'smooth' });
   }, []);
 
-  return { trackRef, step, atStart, atEnd };
+  return { trackRef, step, goTo, active, atStart, atEnd };
 }
 
 /**
