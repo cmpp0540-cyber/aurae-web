@@ -9,6 +9,27 @@
  * instead of punching a hole in it. Intrinsic sizes are declared on each image
  * so nothing shifts while they load.
  *
+ * THE FDA MARK IS GONE ON PURPOSE — DO NOT PUT IT BACK. Registering a facility
+ * with the FDA is not approval, endorsement or inspection of the product, and
+ * the FDA says so plainly: presenting registration as a seal beside real
+ * certifications is the reading it forbids. `fda-registered.png` is still in
+ * public/images/badges and nothing references it.
+ *
+ * What replaced it is CLINICALLY STUDIED INGREDIENTS, drawn here rather than
+ * licensed, so it carries the same espresso line work and Poppins as the rest.
+ *
+ * THE WORD "INGREDIENTS" IS LOAD-BEARING. "Clinically studied" on its own
+ * would claim the finished product went through a trial, which it did not.
+ * With the noun, the claim is that the components have published human
+ * research behind them — KSM-66, EPA/DHA, collagen peptides, resveratrol and
+ * the probiotic strains all do. Shortening the seal would turn a true
+ * statement into a false one.
+ *
+ * `no-proprietary-blends.png` is also in that folder and also unreferenced:
+ * it was the first replacement, and it lost to this one because it needed
+ * explaining. The claim is still worth making in the science section, where
+ * there is room to say what a proprietary blend is.
+ *
  * On `sun`, the brand yellow. It is the only place the yellow runs full
  * width, which is what makes the strip register as its own statement rather
  * than a footnote to the hero — and espresso marks on yellow are the
@@ -21,10 +42,10 @@
  */
 const BADGES = [
   {
-    src: '/images/badges/fda-registered.png',
-    alt: 'FDA Registered Facility',
-    width: 206,
-    height: 115,
+    src: '/images/badges/clinically-studied.png',
+    alt: 'Formulated with clinically studied ingredients',
+    width: 352,
+    height: 352,
   },
   {
     src: '/images/badges/cgmp.png',

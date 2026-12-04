@@ -355,7 +355,7 @@ export const INSIDE_COMPARISONS: {
     product: 'VITAL',
     accent: 'vital',
     subject: 'Omega-3',
-    us: '1,000mg of wild-caught fish oil from sardines and anchovies, declaring 180mg EPA and 120mg DHA, stabilised with vitamin E.',
+    us: '1,000mg of fish oil from sardines and anchovies, declaring 180mg EPA and 120mg DHA.',
     them: 'Fish oil sold by total milligrams, with the EPA and DHA actually delivered left off the front of the label.',
   },
   {
@@ -425,8 +425,8 @@ export const SCIENCE_CARDS: {
   },
   {
     glyph: '✤',
-    title: 'Wild-Caught Omega-3',
-    body: '1,000mg of fish oil concentrate from sardines and anchovies, delivering 180mg EPA and 120mg DHA — fats the body cannot make on its own. Stabilised with vitamin E, 100 softgels to a bottle.',
+    title: 'Concentrated Omega-3',
+    body: '1,000mg of fish oil concentrate from sardines and anchovies, delivering 180mg EPA and 120mg DHA — fats the body cannot make on its own. 100 softgels to a bottle.',
     stat: '100',
     statLabel: 'Softgels, one a day',
   },

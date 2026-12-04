@@ -263,17 +263,12 @@ export default function Hero() {
             On desktop this is hidden and DesktopActions takes over, because
             there the photograph is beside the text rather than under it. */}
         <div className="flex flex-col items-center pb-0 pt-6 lg:hidden">
-          <Link href="#shop" className="btn-dark w-full rounded-full">
+          {/* The rose-gold rule is what separates this from the outlined
+              button under the photograph. Both are transparent pills, but
+              only the one that takes money wears metal. */}
+          <Link href="#shop" className="btn-rose-edge w-full">
             {SITE.hero.primaryCta}
           </Link>
-          {/* One row, never two. Measured: at 10px with a 16px gap the two
-              claims come to exactly the width of a 360px phone, and 11px
-              overflows it. Do not raise the size or the tracking here
-              without re-measuring at 360. */}
-          <Reassurance
-            className="mt-5 flex-nowrap justify-center gap-x-4 text-espresso/75"
-            itemClassName="text-[10px]"
-          />
         </div>
 
         <DesktopActions />
@@ -422,6 +417,21 @@ export default function Hero() {
           the bottles for whoever scrolled past it. On desktop DesktopActions
           keeps the pair together, because there they share a line. */}
       <div className="px-6 pb-10 pt-6 lg:hidden" style={{ backgroundImage: MOBILE_BOTTOM }}>
+        {/* The two claims used to sit above the photograph, between the
+            primary button and the bottles. They read better here: the
+            picture makes the promise and these answer it, right where
+            someone who scrolled the whole hero decides whether to go on.
+
+            One row, never two. Measured: at 10px with a 16px gap the pair
+            comes to exactly the width of a 360px phone, and 11px overflows
+            it. Do not raise the size or the tracking without re-measuring
+            at 360. espresso/75 on this band is 4.98:1, which clears AA with
+            almost nothing to spare — do not lighten it either. */}
+        <Reassurance
+          className="mb-7 flex-nowrap justify-center gap-x-4 text-espresso/75"
+          itemClassName="text-[10px]"
+        />
+
         <Link
           href="#rituals"
           className="btn w-full rounded-full border-2 border-espresso px-9 py-[17px] text-espresso transition-colors duration-300 hover:bg-espresso hover:text-ivory"

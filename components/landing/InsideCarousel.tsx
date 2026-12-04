@@ -2,7 +2,6 @@
 
 import { LOOP_MIN, railCopies, useRail } from '@/lib/use-rail';
 import { INSIDE_COMPARISONS, LANDING } from '@/content/site';
-import { accentFor } from '@/lib/accents';
 import Reveal from '@/components/ui/Reveal';
 
 /**
@@ -58,7 +57,6 @@ export default function InsideCarousel() {
         aria-label="Aurae formulas compared with typical drugstore brands"
       >
         {cards.map(({ item, copy }, index) => {
-          const accent = accentFor(item.accent);
           return (
             <li
               key={`${item.product}-${copy}`}
@@ -83,11 +81,10 @@ export default function InsideCarousel() {
                 delay={(index % INSIDE_COMPARISONS.length) * 70}
                 className="flex flex-col overflow-hidden rounded-2xl bg-cream shadow-[0_2px_20px_rgba(58,46,42,0.05)]"
               >
-                {/* The product's own colour, as a hairline across the top.
-                    It is the only colour on the card, which is what keeps
-                    eight of these from turning into a paint chart. */}
-                <span aria-hidden className={`block h-[3px] w-full ${accent.imageGradient}`} />
-
+                {/* No colour bar across the top. The product's own colour is
+                    still on the card, as the dot beside the Aurae dose below —
+                    quieter, and it marks the line it belongs to rather than
+                    the whole card. */}
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="font-display text-[23px] font-bold leading-none tracking-[0.01em]">
@@ -103,7 +100,11 @@ export default function InsideCarousel() {
 
                   {/* Ours */}
                   <p className="mt-5 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-coral">
-                    <span aria-hidden className={`block h-1.5 w-1.5 rounded-full ${accent.dot}`} />
+                    {/* Coral on every card, not each card's own product
+                        colour. The dot sits against the word AURAE, which is
+                        already coral — tying it to the label it marks rather
+                        than to the formula. */}
+                    <span aria-hidden className="block h-1.5 w-1.5 rounded-full bg-coral" />
                     {LANDING.inside.labels.us}
                   </p>
                   <p className="mt-2.5 text-[13px] leading-[1.6] text-espresso/85">{item.us}</p>

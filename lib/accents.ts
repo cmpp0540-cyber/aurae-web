@@ -30,11 +30,14 @@ export type Accent = {
   /** Raw hex, for inline SVG strokes. */
   hex: string;
   /**
-   * Pale wash for a control that should carry the product's own colour —
-   * the Shop pill on the product card. This is the LIGHT stop of
-   * imageGradient, so the button and the panel above it are the same hue.
-   * Every one of these clears 9:1 against espresso text; the dark stops do
-   * not, which is why this is its own field and not `dot`.
+   * Pale wash: the LIGHT stop of imageGradient, so anything painted with it
+   * matches the panel behind that product's photograph. Every one clears 9:1
+   * against espresso text; the dark stops do not, which is why this is its
+   * own field and not `dot`.
+   *
+   * Currently unused. It was the product card's Add pill until that pill went
+   * to one espresso for all eight — the photographs carry the colour, and the
+   * control that takes money reads better identical everywhere.
    */
   soft: string;
   /** The two stops behind this accent's imagery, reused for blur placeholders. */

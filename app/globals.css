@@ -75,6 +75,62 @@
   .btn-sun {
     @apply btn bg-sun text-espresso px-9 py-[17px] hover:bg-coral hover:text-cream;
   }
+  /* A 2px rose-gold rule around a button whose inside stays transparent, so
+     the hero band shows through it.
+
+     `border-image` cannot do this — it ignores border-radius, and this is a
+     pill. The gradient goes on a ::before instead, with two mask layers (one
+     clipped to the content box, one to the border box) composited with
+     `exclude`, which punches the middle out and leaves the ring.
+
+     TWO THINGS HERE ARE LOAD-BEARING, both found by getting them wrong:
+
+     1. The ring must be a ::before, not the button. Masking the button masks
+        its TEXT too, and the label vanishes.
+     2. `isolate`. The ::before sits at z-index -1 so the gold passes behind
+        the label; without a stacking context of its own it goes behind the
+        hero band as well and nothing is drawn at all.
+
+     The gradient's dark stops sit at 0% and 100%, where no text crosses them.
+     Espresso on the pale middle is about 10:1; on those end stops it is
+     3.2:1, which is why they stay at the extremes.
+
+     Hover drops the mask and the same gradient floods the button. That is
+     also the graceful failure: a browser too old for mask-composite paints
+     the filled version permanently — a solid rose-gold pill, not a broken
+     control. */
+  .btn-rose-edge {
+    @apply btn relative isolate rounded-full px-9 py-[17px] text-espresso;
+    background: transparent;
+  }
+  .btn-rose-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    padding: 2px;
+    background-image: linear-gradient(
+      168deg,
+      #b07a4a 0%,
+      #dfab7c 18%,
+      #f7dcc4 48%,
+      #ce9767 78%,
+      #a87249 100%
+    );
+    -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    -webkit-mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+  }
+  .btn-rose-edge:hover::before,
+  .btn-rose-edge:focus-visible::before {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   .btn-outline {
     @apply btn border border-espresso/20 bg-transparent px-9 py-[17px] text-espresso
            hover:border-coral hover:text-coral;

@@ -8,6 +8,7 @@ const STORY = {
   titleItalic: 'in the cell.',
   quote:
     'Aurae was born from a simple belief: real beauty isn’t applied — it’s grown. Every formula is clean, science-backed, and made to feel less like a vitamin and more like a ritual.',
+  tagline: 'Designed for women who value science as much as beauty.',
 };
 
 export default function StorySection() {
@@ -50,6 +51,18 @@ export default function StorySection() {
           <blockquote className="mt-8 max-w-[720px] font-display text-[21px] font-normal italic leading-[1.6] text-cream/90 sm:text-[24px] lg:text-[27px]">
             “{STORY.quote}”
           </blockquote>
+
+          {/* SET LARGE AND SEMIBOLD ON PURPOSE, NOT FOR EMPHASIS.
+              Nothing written on this gradient can reach the 4.5:1 that normal
+              text needs — the lightest stop is #E8705F, and even pure white
+              lands at 3.04:1 there. The only rung this section can reach is
+              the one for large text, which is 3:1 and applies from 24px, or
+              from 18.7px when the text is bold. Hence 19/22px semibold.
+              Setting this smaller, or lighter than full cream, drops it below
+              every threshold there is. */}
+          <p className="mt-9 max-w-[560px] text-[19px] font-semibold leading-[1.45] text-cream sm:text-[22px]">
+            {STORY.tagline}
+          </p>
         </div>
       </div>
     </section>

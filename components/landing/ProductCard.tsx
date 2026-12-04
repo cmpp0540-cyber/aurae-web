@@ -5,6 +5,7 @@ import { formatPrice, subscribePrice } from '@/lib/format';
 import type { AuraeProduct } from '@/lib/types';
 import Reveal from '@/components/ui/Reveal';
 import SmartImage from '@/components/ui/SmartImage';
+import AddToCart from '@/components/cart/AddToCart';
 
 type Props = { product: AuraeProduct; index?: number };
 
@@ -19,11 +20,11 @@ type Props = { product: AuraeProduct; index?: number };
  * outline back, or re-centre the text, and the row goes back to reading like
  * a template.
  *
- * ONE ACCENT, SPENT ONCE. Coral used to carry the name, the formula, the hook
- * AND the price, so nothing stood out. Type is espresso throughout now and the
- * product's colour appears in exactly one place: the Shop pill, washed in that
- * product's own accent. That is also what keeps eight cards from looking
- * stamped — the row picks up peach, lavender, blue and green as it scrolls.
+ * TYPE IS ESPRESSO THROUGHOUT. Coral used to carry the name, the formula, the
+ * hook AND the price, so nothing stood out. The colour now lives in the
+ * photograph's panel, which is tinted per product — peach, lavender, blue,
+ * green as the row scrolls — and the Add pill is one espresso on all eight,
+ * because the control that takes money should not change costume per card.
  *
  * Four text levels, each a different job:
  *
@@ -112,19 +113,27 @@ export default function ProductCard({ product, index = 0 }: Props) {
             </p>
           </div>
 
-          {/* Espresso on every one of the accent washes clears 9:1. The hover
-              flips to solid espresso rather than coral, which would drop to
-              2.7:1 against this label. */}
-          <Link
-            href={href}
-            className={[
-              'shrink-0 rounded-full px-5 py-3 text-[11px] font-semibold tracking-[0.1em] text-espresso',
-              'transition-colors duration-300 hover:bg-espresso hover:text-ivory',
-              accent.soft,
+          {/* This REALLY adds to the cart — it is not a link wearing the word.
+              It used to say "Shop" and navigate to the product page, which was
+              honest for that label but is not for this one: "Add" promises the
+              bottle lands in the bag, and a shopper who taps it and arrives on
+              a different page has been told something untrue.
+
+              One espresso for all eight, rather than each card's own accent
+              wash. The photographs already carry the colour; the control that
+              takes money should look the same everywhere it appears. */}
+          <AddToCart
+            product={product}
+            label="Add+"
+            className="shrink-0"
+            buttonClassName={[
+              'btn rounded-full bg-espresso px-6 py-3 text-ivory',
+              // Coral with ESPRESSO text on hover: ivory on coral is 2.7:1 and
+              // fails AA at this size, espresso on coral is 4.95:1.
+              'hover:bg-coral hover:text-espresso',
+              'disabled:bg-espresso/30 disabled:text-ivory',
             ].join(' ')}
-          >
-            Shop
-          </Link>
+          />
         </div>
       </div>
     </Reveal>

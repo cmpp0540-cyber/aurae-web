@@ -11,6 +11,12 @@ type Props = {
   label?: string;
   variant?: 'primary' | 'dark' | 'sun';
   className?: string;
+  /**
+   * Classes for the button itself, replacing `variant`. `className` styles the
+   * wrapper, which is no use when the button is the whole control — as on a
+   * product card, where it is a pill sitting beside the price.
+   */
+  buttonClassName?: string;
   /** Show a −/+ quantity stepper next to the button. */
   withQuantity?: boolean;
 };
@@ -27,17 +33,19 @@ export default function AddToCart({
   label = 'Add to Cart',
   variant = 'primary',
   className = '',
+  buttonClassName,
   withQuantity = false,
 }: Props) {
   const { add } = useCart();
   const [quantity, setQuantity] = useState(1);
 
+  const buttonStyle = buttonClassName ?? STYLES[variant];
   const chosen = product.variants[0];
   const soldOut = chosen ? !chosen.availableForSale : false;
 
   if (!chosen) {
     return (
-      <button type="button" disabled className={[STYLES[variant], className].join(' ')}>
+      <button type="button" disabled className={[buttonStyle, className].join(' ')}>
         Unavailable
       </button>
     );
@@ -86,7 +94,7 @@ export default function AddToCart({
         type="button"
         onClick={handleAdd}
         disabled={soldOut}
-        className={[STYLES[variant], withQuantity ? 'flex-1' : ''].join(' ')}
+        className={[buttonStyle, withQuantity ? 'flex-1' : ''].join(' ')}
       >
         {soldOut ? 'Sold out' : label}
       </button>
