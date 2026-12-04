@@ -200,9 +200,12 @@ export const HERO_PILLARS_MOBILE: (HeroPillar & {
 /** Section intros for the landing page. */
 export const LANDING = {
   products: {
+    // Kept, but no longer rendered — ProductsSection stopped passing it.
+    // "The Ritual" named this section after the bundles, which are the
+    // actual rituals; the word now belongs to them alone.
     eyebrow: 'The Ritual',
-    titleLead: 'Your rituals.',
-    titleItalic: 'One intention.',
+    titleLead: 'Eight formulas.',
+    titleItalic: 'One standard.',
     // Ordered the way the day runs, morning to night, so the list reads as a
     // routine rather than a catalogue. No count in the copy here or in the
     // subtitle — the line stays true as products are added.
