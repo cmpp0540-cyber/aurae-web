@@ -389,7 +389,12 @@ export const SCIENCE_CARDS: {
   {
     glyph: '❖',
     title: 'MAKTREK Bi-Pass Delivery',
-    body: '40 billion CFU across four clinically studied strains — L. acidophilus La-14, B. lactis Bl-04, L. plantarum Lp-115 and L. paracasei Lpc-37 — carried intact past stomach acid, with marine polysaccharide and fructooligosaccharide as prebiotic fuel.',
+    // Leads with why the delivery matters rather than with the CFU count:
+    // the bacteria have to reach the gut alive to do anything, and that is
+    // the benefit a shopper is actually buying. The claim itself is no
+    // stronger than it was — still passage past stomach acid, not a
+    // survival rate, which would need a figure from the supplier.
+    body: 'Bacteria only help once they reach the intestine alive, and stomach acid is what stands in the way. MAKTREK is a delivery system built for that passage: 40 billion CFU across four clinically studied strains — L. acidophilus La-14, B. lactis Bl-04, L. plantarum Lp-115 and L. paracasei Lpc-37 — arriving where they can work, with marine polysaccharide and fructooligosaccharide as prebiotic fuel.',
     stat: '40B',
     statLabel: 'CFU delivered past stomach acid',
   },
