@@ -38,9 +38,11 @@ export const SITE = {
      * characters or it wraps on a 360px phone; the tail wraps on its own
      * and runs to two lines, three in all.
      */
-    taglineLead: 'Cellular beauty made ritual,',
-    taglineTail:
-      'because true radiance isn’t something you apply — it’s something you build.',
+    // The two halves break onto their own lines on a phone, so each one has
+    // to stand as a line: the comma lands after "beauty", and "because" ends
+    // the first rather than opening the second.
+    taglineLead: 'Cellular beauty, made ritual because',
+    taglineTail: 'true radiance isn’t applied — it’s built.',
     primaryCta: 'Try Aurae Vital Risk-Free',
     secondaryCta: 'Explore the Rituals',
     /**

@@ -165,16 +165,37 @@ function Reassurance({
  * Espresso on the phone band; pink with the hero shadow on the desktop
  * photograph, where a dark ink would lose the letters entirely.
  */
-function Tagline({ className = '' }: { className?: string }) {
+function Tagline({
+  className = '',
+  breakLine = false,
+}: {
+  className?: string;
+  /**
+   * Split the two halves onto fixed lines instead of letting them wrap.
+   * The phone mount uses it; the desktop one must not, because a forced
+   * break and `text-balance` cancel each other out — a browser will not
+   * balance a line that something else already ended.
+   */
+  breakLine?: boolean;
+}) {
   return (
     <p
       className={[
-        'text-balance text-[11px] font-semibold leading-[1.4] text-espresso/65',
+        // Size, weight, colour and wrapping all come from the caller: the
+        // two mounts disagree on every one of them, and which arbitrary
+        // utility wins is Tailwind's emission order, not something to rely
+        // on. `text-balance` in particular belongs to the desktop mount only
+        // — it evens the line lengths by pulling the block in from the edges,
+        // which is right in a floating column beside a photograph and wrong
+        // on a phone, where it left the sentence narrower than the screen.
+        'leading-[1.4]',
         'lg:u-hero-shadow lg:max-w-[38ch] lg:text-[14px] lg:text-[#FFE3EA]/90',
         className,
       ].join(' ')}
     >
-      {SITE.hero.taglineLead} {SITE.hero.taglineTail}
+      {SITE.hero.taglineLead}
+      {breakLine ? <br /> : ' '}
+      {SITE.hero.taglineTail}
     </p>
   );
 }
@@ -236,7 +257,12 @@ export default function Hero() {
         Ink flips with the backdrop: espresso on the pale phone band, blush on
         the coral desktop photograph.
       */}
-      <div className="animate-fade-up bg-[image:var(--m-top)] px-6 pb-0 pt-4 text-center lg:absolute lg:left-[4%] lg:top-[7%] lg:z-10 lg:w-[40%] lg:bg-none lg:px-0 lg:pb-0 lg:pt-0 lg:text-left">
+      {/* Left aligned at every width now. It was centred on a phone and left
+          on desktop, which meant the same copy changed its mind at 1024px —
+          and the shop section below it reads as one left-hand column, so the
+          page kept switching axis as you scrolled. `lg:text-left` is gone
+          with it: there is nothing left to undo. */}
+      <div className="animate-fade-up bg-[image:var(--m-top)] px-6 pb-0 pt-4 text-left lg:absolute lg:left-[4%] lg:top-[7%] lg:z-10 lg:w-[40%] lg:bg-none lg:px-0 lg:pb-0 lg:pt-0">
         <h1
           className="font-display font-semibold leading-[1.08] tracking-[-0.01em] text-espresso lg:u-hero-shadow lg:text-[#FFE3EA]"
           style={{ fontSize: 'clamp(2.5rem, 4.6vw, 4.25rem)' }}
@@ -250,7 +276,12 @@ export default function Hero() {
           <em className="italic text-coral lg:text-[#FFE3EA]">{SITE.hero.titleItalic}</em>
         </h1>
 
-        <Tagline className="mt-4" />
+        {/* Desktop only. On a phone this line now sits under the primary
+            button, further down — but the copy block is shared by both
+            widths, so the line is mounted twice and each mount is scoped
+            rather than moved. Moving it would have deleted it from desktop,
+            where DesktopActions has no tagline of its own. */}
+        <Tagline className="mt-4 hidden text-balance text-[11px] font-semibold text-espresso/65 lg:block" />
 
         {/* Phone actions, above the photograph.
 
@@ -262,7 +293,7 @@ export default function Hero() {
 
             On desktop this is hidden and DesktopActions takes over, because
             there the photograph is beside the text rather than under it. */}
-        <div className="flex flex-col items-center pb-0 pt-6 lg:hidden">
+        <div className="flex flex-col pb-0 pt-6 lg:hidden">
           {/* The rose-gold rule is what separates this from the outlined
               button under the photograph. Both are transparent pills, but
               only the one that takes money wears metal. */}
@@ -416,7 +447,36 @@ export default function Hero() {
           picture where it catches the first look, and this one waits under
           the bottles for whoever scrolled past it. On desktop DesktopActions
           keeps the pair together, because there they share a line. */}
-      <div className="px-6 pb-10 pt-6 lg:hidden" style={{ backgroundImage: MOBILE_BOTTOM }}>
+      <div className="px-6 pb-10 pt-3 lg:hidden" style={{ backgroundImage: MOBILE_BOTTOM }}>
+        {/* On a phone the line reads here, under the bottles, rather than up
+            with the headline. Left aligned on the same margin as the headline
+            above the photograph and the shop heading below it, so the page
+            keeps one spine — the claims and the marks under it are rows of
+            items rather than columns of text, which is why they stay centred
+            without clashing. */}
+        {/* A SIGNATURE, NOT A LABEL — and that distinction is the whole
+            reason for every value here.
+
+            This line sits above the guarantee row and the Explore button,
+            both of which are tracked uppercase. Set in uppercase itself it
+            made three identical bands of lettering with no hierarchy: the
+            brand's own line read as more fine print.
+
+            The display face in lower case breaks that. It is also the voice
+            the wordmark uses — "aurae" is Playfair lower case, never caps —
+            so a line meant to sound like the brand should be set the way the
+            brand signs its name. 18px because a signature has to outrank the
+            two rows under it; full espresso is 9.74:1 on this band.
+
+            Roman, at the same 18px/600 as the review-card headlines. It was
+            italic, and Playfair's italic is a separate drawing rather than a
+            slant — single-storey a, calligraphic g — which read as a
+            different typeface altogether beside the rest of the page. */}
+        <Tagline
+          breakLine
+          className="mb-7 text-center font-display text-[16px] font-semibold leading-[1.35] tracking-[0.005em] text-espresso lg:hidden"
+        />
+
         {/* The two claims used to sit above the photograph, between the
             primary button and the bottles. They read better here: the
             picture makes the promise and these answer it, right where
