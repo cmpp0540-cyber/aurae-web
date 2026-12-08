@@ -50,7 +50,7 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
     eyebrow: 'Two-formula ritual',
     tagline: 'Stress down. Head clear.',
     intro:
-      'CALM brings KSM-66 ashwagandha at 600mg with eight supporting actives. STILL brings reishi with L-theanine, lemon balm and passion flower. One works on the stress response across the day, the other settles the mind without sedation — so you can wind down and still think straight.',
+      'CALM is the baseline: KSM-66® ashwagandha at 600mg — a full clinical-range dose — with D3, B6, B12 and four botanicals behind it. STILL is the one you reach for when the day turns: reishi at 200mg with L-theanine, lemon balm, passion flower and valerian, in a blackberry gummy. Together they cover the stress you carry and the stress that arrives, so you stay level and stay sharp.',
     contains: ['ashwagandha-plus', 'reishi-relax-gummies'],
     badge: null,
     synergy: {
@@ -58,16 +58,16 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
       body: 'There is the weight you have been carrying since Monday — the one that shortens your patience and wakes you at four in the morning. And there is 3:40pm on a Thursday, when everything lands at once and you still have two hours to go. A formula built for the first does nothing for the second.',
       points: [
         {
-          title: 'Lower the cortisol floor',
-          text: 'CALM answers the first. KSM-66 ashwagandha at 600mg — a full clinical-range dose — with D3, B6 and B12 to support a normal cortisol response and the nervous-system pathways that chronic stress draws down.*',
+          title: 'Bring the baseline down',
+          text: 'CALM answers the first. Less tension through the day, and more patience left by the end of it. KSM-66® at 600mg, standardized to 5% withanolides — the most researched ashwagandha extract available, at a dose inside the clinical range, supporting a normal cortisol response in your day-to-day life. Taken with breakfast, it works on the floor you are standing on, not the spike.*',
         },
         {
-          title: 'Relaxed focus, not fog',
-          text: 'STILL answers the second, and this is the part most calming products get wrong. Reishi settles the body; L-theanine, the amino acid in green tea, is associated with relaxed alertness — attention that holds while the tension drops. Calm that can still think.*',
+          title: 'Calm that can still think',
+          text: 'STILL answers the second. Tension drops, the body settles, and your focus stays where you put it. Reishi at 200mg, the whole dose in one gummy, with L-theanine, the amino acid in green tea long associated with relaxed alertness, plus lemon balm, passion flower and valerian at 25mg each. The edge comes off and the attention stays on, which is the difference between an afternoon you get through and one you get work done in.*',
         },
         {
-          title: 'Nothing here sedates you',
-          text: 'No melatonin, no hypnotics, nowhere in this ritual. That was the constraint both formulas were built around, because calm you have to sleep off is no use at all on a Thursday afternoon.',
+          title: 'Stress spends nutrients',
+          text: 'This is the part most calming formulas skip, and the one you feel as energy rather than calm — the flatness that has nothing to do with how much you slept. A long stretch of stress draws on what your nervous system runs on, and CALM puts it back: B6 and B12, which help reduce tiredness and fatigue and contribute to normal nervous-system and psychological function, with vitamin D3 at 20mcg for normal immune and muscle function. Composure comes easier when the machinery underneath it is fed.*',
         },
       ],
     },
@@ -90,8 +90,8 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
       ],
     },
     finalCta: {
-      headline: 'Ready for calm that does not cost you the day?',
-      sub: 'Baseline and spikes — one ritual, two formulas.',
+      headline: 'Calm you can work through.',
+      sub: 'The baseline and the spike — two formulas, one ritual.',
     },
   },
   'the-gut-ritual': {

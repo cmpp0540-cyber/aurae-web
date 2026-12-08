@@ -1148,7 +1148,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     eyebrow: 'Relaxed Focus',
     tagline: 'Take the edge off. Keep the afternoon.',
     intro:
-      'Three in the afternoon, shoulders up around your ears, and the thing you cannot do is get sleepy — there is still a meeting at four. STILL is reishi at 200mg with L-theanine and three calming botanicals, in a blackberry gummy you chew at your desk. No water, no capsule, no melatonin.',
+      'Three in the afternoon, shoulders up around your ears, and the thing you cannot do is get sleepy — there is still a meeting at four. STILL is reishi at 200mg with L-theanine and three calming botanicals, in a blackberry gummy you chew at your desk. One gummy carries the full 200mg.',
     quickFacts: [
       'Reishi 200mg + L-theanine 25mg',
       'Pectin gummy, no gelatin',
@@ -1158,22 +1158,22 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       {
         icon: 'moon',
         title: 'Calm you can work through',
-        text: 'L-theanine is the amino acid in green tea associated with a relaxed but alert state. Settled, not sedated.*',
+        text: 'The body settles while your attention stays sharp. L-theanine, the amino acid in green tea, is long associated with exactly that combination — a relaxed but alert state.*',
       },
       {
         icon: 'bloom',
-        title: 'Steadier under load',
-        text: 'Reishi is an adaptogen — traditionally used to help the body hold its balance through a demanding stretch rather than after it.*',
+        title: 'Steady while it is still happening',
+        text: 'Steadier through the demanding hours, not just once they are over. Reishi at a full 200mg is an adaptogen, traditionally used to help the body hold its balance under sustained load.*',
       },
       {
         icon: 'circles',
         title: 'The edge comes off',
-        text: 'Lemon balm, passion flower and valerian root, the traditional trio for a mind that will not put itself down.*',
+        text: 'Physical tension eases and the mental noise quiets down. Lemon balm, passion flower and valerian root at 25mg each — the classical trio for a mind that will not put itself down.*',
       },
       {
         icon: 'star',
-        title: 'Easy enough to keep up',
-        text: 'A gummy you chew at your desk gets taken. A capsule that needs a glass of water, often, quietly, does not.',
+        title: 'Easy enough to actually keep up',
+        text: 'Blackberry, chewed at your desk between two meetings — ten calories and two grams of sugar. The supplement that gets taken is the one that does anything at all.',
       },
     ],
     ritual: {
@@ -1197,15 +1197,15 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       ],
     },
     science: {
-      headline: 'Calm and sedation are not the same product.',
+      headline: 'Why the doses are deliberately moderate.',
       body: [
-        'Most of the calming aisle is built for bedtime. Anything strong enough to put you under is strong enough to cost you the rest of your day, which is no use at three in the afternoon when the meeting is at four. The useful question is not how much it knocks you out, but whether it leaves you able to think.',
+        'Three in the afternoon, a meeting at four, and what you need is for your shoulders to come down without your focus going with them. Hitting that is a question of dose: enough of each botanical to register, held short of the amount that would take the rest of your day with it. The measure that matters here is whether you can still think — and that is what these doses are set for.',
         'STILL leads with reishi at 200mg, an adaptogenic mushroom traditionally used to support the body through sustained load. L-theanine at 25mg is the amino acid from green tea long associated with relaxed alertness — the reason a cup of green tea feels different from a cup of coffee. Lemon balm, passion flower and valerian root at 25mg each are the classical European calming botanicals. The doses are deliberately moderate, and that is the formula’s whole argument.*',
       ],
       stats: [
         { value: '200mg', label: 'Reishi per gummy' },
         { value: '5', label: 'Calming actives' },
-        { value: '0', label: 'Melatonin' },
+        { value: '25mg', label: 'L-theanine per gummy' },
       ],
       evidence: [
         {
@@ -1242,12 +1242,6 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         ],
       },
       {
-        q: 'Does it contain melatonin?',
-        a: [
-          'No. There is no melatonin in STILL — it is reishi, L-theanine and three botanicals. Non-habit forming.',
-        ],
-      },
-      {
         q: 'How much sugar is in a gummy?',
         a: [
           'Two grams of sugar and ten calories per gummy. It is set with organic cane sugar and tapioca syrup, coloured with blackberries and naturally flavoured.',
@@ -1272,8 +1266,8 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         text: 'Colour from blackberries and natural flavour. No synthetic dyes.',
       },
       {
-        title: 'No melatonin, non-habit forming',
-        text: 'Botanicals and an amino acid, not a hormone. Made in the USA.',
+        title: 'Non-habit forming',
+        text: 'Reishi, L-theanine and three calming botanicals — plant compounds and an amino acid, not a hormone. Made in the USA.',
       },
     ],
     crossSell: {
