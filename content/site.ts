@@ -339,7 +339,7 @@ export const INSIDE_COMPARISONS: {
     product: 'GLOW',
     accent: 'glow',
     subject: 'Skin, hair & nails',
-    us: 'Grass-fed hydrolyzed collagen peptides, Types 1 and 3, with the full amino acid profile — 20g of collagen and 18g of protein per serving.',
+    us: 'Grass-fed hydrolyzed peptides from Type I and III collagen — 20g of collagen and 18g of protein per serving, rich in the glycine, proline and hydroxyproline your body uses to build its own.',
     them: 'Generic single-type collagen, missing key amino acids and not hydrolyzed for absorption.',
   },
   {
@@ -415,9 +415,9 @@ export const SCIENCE_CARDS: {
   {
     glyph: '✦',
     title: 'Hydrolyzed Collagen Types 1 & 3',
-    body: 'Grass-fed bovine peptides rich in glycine, proline, hydroxyproline, and alanine — the amino acids that boost collagen synthesis. Type 1 supports skin elasticity. Type 3 supports tendons, joints, and structure.',
+    body: 'Grass-fed bovine peptides rich in glycine, proline and hydroxyproline — the amino acids your body uses to build its own collagen. Type I and III are the forms found in skin and connective tissue.',
     stat: 'Types 1 & 3',
-    statLabel: 'Full amino acid profile',
+    statLabel: 'The forms found in skin',
   },
   {
     glyph: '◈',

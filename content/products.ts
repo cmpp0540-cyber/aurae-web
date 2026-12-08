@@ -73,7 +73,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     eyebrow: 'Radiant Skin',
     tagline: 'Plump, luminous skin — built from the inside out.',
     intro:
-      'Collagen is the scaffolding of your skin, and production drops roughly 1% every year after 25. GLOW replaces it with grass-fed hydrolyzed peptides in Types 1 & 3 — the exact forms your dermis uses — at a full clinical serving, unflavoured, so it disappears into your morning coffee.',
+      'Collagen is the scaffolding of your skin, and production drops roughly 1% every year after 25. GLOW gives your body the raw material to keep building it: grass-fed hydrolyzed peptides from Type I and III collagen — the forms found in skin — at a full 20g serving, unflavoured, so it disappears into your morning coffee.',
     quickFacts: [
       'Types 1 & 3 · grass-fed bovine',
       'Unflavoured — dissolves clear',
@@ -92,13 +92,13 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       },
       {
         icon: 'circles',
-        title: 'Skin elasticity',
-        text: 'Type 1 rebuilds the elastic matrix of the dermis. Firmer along the jaw, smoother across the cheekbone.',
+        title: 'Firmness that holds',
+        text: 'Collagen gives the dermis its tensile strength — the spring you feel when skin bounces back. Peptide trials report improved elasticity and hydration over 8 to 12 weeks.*',
       },
       {
         icon: 'star',
         title: 'Hair, nails & joints',
-        text: 'Type 3 supports tendons, cartilage and follicles — stronger nails and less morning stiffness come along for the ride.',
+        text: 'Type III collagen sits alongside Type I in skin, blood vessels and connective tissue. The same amino acids feed hair and nails.*',
       },
     ],
     ritual: {
@@ -111,13 +111,13 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         },
         {
           label: 'Step 02',
-          title: 'Absorbed within 30 minutes',
-          text: 'Because the collagen is already broken into low-weight peptides, it clears the gut wall fast and circulates as free amino acids your skin can use.',
+          title: 'Absorbed within the hour',
+          text: 'Because the collagen is already broken into low-weight peptides, it clears the gut wall and circulates as peptides and free amino acids — detectable in plasma within an hour of a dose.',
         },
         {
           label: 'Step 03',
-          title: 'Visible results by week 4',
-          text: 'Hydration and nail strength come first. Tone, elasticity and fine-line softening build through weeks 8–12 with daily use.',
+          title: 'Give it 8 to 12 weeks',
+          text: 'Skin turnover runs on a multi-week cycle. The trials reporting changes in hydration and elasticity run 8 to 12 weeks of daily use, so that is the window to judge it by.*',
         },
       ],
     },
@@ -128,7 +128,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         'That signal matters. Hydroxyproline-containing peptides arriving in the dermis are read by fibroblasts as collagen breakdown, which upregulates new collagen and hyaluronic acid synthesis. Under-dosed formulas send too faint a signal to matter, which is why serving size is the whole game.',
       ],
       stats: [
-        { value: 'Types 1 & 3', label: 'The two forms skin is built from' },
+        { value: 'Types 1 & 3', label: 'The two main forms found in skin' },
         { value: 'Grass-fed', label: 'Pasture-raised bovine source' },
         { value: '8–12 wks', label: 'Typical window for visible change' },
       ],
