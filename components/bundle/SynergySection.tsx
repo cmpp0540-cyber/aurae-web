@@ -14,12 +14,19 @@ export default function SynergySection({ synergy }: Props) {
     <section className="section-y bg-espresso text-ivory">
       <div className="shell">
         <div className="mx-auto max-w-[760px] text-center">
-          <p className="u-eyebrow">The synergy</p>
+          <p className="u-eyebrow">{synergy.eyebrow ?? 'The synergy'}</p>
           <h2 className="mt-4 font-display text-display-lg font-bold balance">{synergy.headline}</h2>
           <p className="mt-5 text-[15px] leading-relaxed text-ivory/70">{synergy.body}</p>
         </div>
 
-        <ol className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol
+          className={[
+            'mt-14 grid gap-6 sm:grid-cols-2',
+            // Four points sit 2x2; three columns would strand the fourth alone
+            // on its own row.
+            synergy.points.length === 4 ? '' : 'lg:grid-cols-3',
+          ].join(' ')}
+        >
           {synergy.points.map((point, index) => (
             <Reveal
               key={point.title}

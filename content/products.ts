@@ -23,10 +23,17 @@ export type Evidence = { claim: string; detail: string };
 
 export type Testimonial = {
   stars: number;
-  headline: string;
+  /**
+   * Optional pull-quote. A real review often arrives as one block of text
+   * with nothing to lift out of it, and a headline copied from its own first
+   * sentence just prints that sentence twice. Without one, the body carries
+   * the card.
+   */
+  headline?: string;
   body: string;
   author: string;
-  location: string;
+  /** Omitted when the reviewer did not state one. Never invent a city. */
+  location?: string;
 };
 
 export type Faq = { q: string; a: string[] };

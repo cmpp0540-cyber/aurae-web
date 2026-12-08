@@ -14,9 +14,19 @@ export type SynergyPoint = { title: string; text: string };
 export type RitualSlot = {
   /** "Morning", "Midday", "Early evening", "Before bed" */
   time: string;
-  /** Shopify handle of the product taken in this slot. */
-  handle: string;
-  dose: string;
+  /**
+   * Shopify handle of the product taken in this slot, which gives the slot
+   * its thumbnail, its title and a link to the product.
+   *
+   * Omit it for a slot that covers several products at once — a time of day
+   * rather than a single dose. Such a slot renders without an image and
+   * titles itself from `title`.
+   */
+  handle?: string;
+  /** Heading for a slot that names no single product. */
+  title?: string;
+  /** Omitted on a slot that is not a single dose. */
+  dose?: string;
   why: string;
 };
 
@@ -38,7 +48,13 @@ export type BundleContent = {
    *
    * Testimonials stay empty until there are real ones to quote.
    */
-  synergy?: { headline: string; body: string; points: SynergyPoint[] };
+  synergy?: {
+    /** Overrides the section's default "The synergy" eyebrow. */
+    eyebrow?: string;
+    headline: string;
+    body: string;
+    points: SynergyPoint[];
+  };
   ritual?: { headline: string; note: string; slots: RitualSlot[] };
   testimonials?: Testimonial[];
   finalCta?: { headline: string; sub: string };
@@ -173,7 +189,7 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
         },
         {
           title: 'Protect',
-          text: 'RADIANCE brings 600mg of 50% trans-resveratrol — antioxidant defence against the free-radical damage that degrades collagen in the first place.',
+          text: 'RADIANCE brings 600mg of resveratrol from Japanese knotweed — antioxidant defence against the free-radical damage that degrades collagen in the first place.',
         },
         {
           title: 'Compound',
@@ -230,10 +246,10 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
 
   'the-full-aurae-ritual': {
     accent: 'ritual',
-    eyebrow: 'The complete ritual',
-    tagline: 'Everything your glow needs.',
+    eyebrow: 'The Beauty Within Ritual',
+    tagline: 'Beauty begins beneath the surface.',
     intro:
-      'All eight formulas, sequenced across one day: gut and collagen first thing, cellular energy alongside them, enzymes and omega-3s with your meals, antioxidant protection at midday, something to take the edge off in the afternoon, and cortisol support with dinner. Eight systems, zero overlap — the full Aurae protocol, and the only way to buy it at this price.',
+      'Beauty isn\u2019t applied. It\u2019s built. Your skin, your gut, your energy and your balance \u2014 every part of you deserves to be nourished. Eight formulas, one intentional ritual: a complete inside-out approach to beauty, wellness and longevity, curated to support your body from within.',
     contains: [
       'probiotic-40-billion-with-prebiotics',
       'grass-fed-hydrolyzed-collagen-peptides',
@@ -245,124 +261,86 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
       'ashwagandha-plus',
     ],
     badge: 'Best Value',
+    // Four pillars rather than one card per formula. The per-formula detail
+    // lives on each product page; this section answers why the eight belong
+    // together at all.
     synergy: {
-      headline: 'Eight formulas, eight systems, no overlap.',
-      body: 'This is not eight variations on one idea. Each formula owns a different mechanism, which is why they stack cleanly rather than competing for the same pathway.',
+      eyebrow: 'Why Aurae',
+      headline: 'More than a beauty routine.',
+      body: 'A ritual that starts within.',
       points: [
         {
-          title: 'Terrain',
-          text: 'FLORA seeds the gut with 40 billion CFU across four named strains, carried past stomach acid and fed by prebiotic fibre.*',
+          title: 'Radiant beauty',
+          text: 'Nourish your beauty from within with collagen and antioxidant support.*',
         },
         {
-          title: 'Structure',
-          text: 'GLOW rebuilds the collagen matrix of skin, hair, nails and joints with Types 1 & 3 peptides.*',
+          title: 'Gut & digestive health',
+          text: 'Support your gut and digestive wellness every day.*',
         },
         {
-          title: 'Energy & repair',
-          text: 'RENEWAL supplies NAD+ 500mg with quercetin and resveratrol for mitochondrial output and DNA repair.*',
+          title: 'Cellular wellness',
+          text: 'Support cellular energy and everyday vitality.*',
         },
         {
-          title: 'Breakdown',
-          text: 'RELEASE brings 2,500 HUT of protease activity plus lipase, lactase and alpha-galactosidase, so your meals are actually broken down.*',
-        },
-        {
-          title: 'Membranes',
-          text: 'VITAL supplies EPA 180mg and DHA 120mg — the structural fats your brain is built from, and the pair behind normal cognitive function.*',
-        },
-        {
-          title: 'Defence',
-          text: 'RADIANCE adds 600mg of 50% trans-resveratrol for antioxidant, vascular and cognitive support.*',
-        },
-        {
-          title: 'Reset',
-          text: 'STILL is the in-the-moment one: reishi at 200mg with L-theanine, for the afternoons that tighten.*',
-        },
-        {
-          title: 'Regulation',
-          text: 'CALM supports a normal cortisol response with KSM-66 at 600mg plus seven supporting actives.*',
+          title: 'Inner balance',
+          text: 'Make room for calm, relaxation and daily balance.*',
         },
       ],
     },
+    // Four times of day instead of eight timed doses. Each slot names the
+    // formulas it covers but carries no dose, because this is a picture of
+    // the day rather than an instruction — which is what the note says.
     ritual: {
-      headline: 'The full ritual, hour by hour.',
-      note: 'It reads like a lot and it is roughly four minutes a day. Most women have it automatic inside a week.',
+      headline: 'A little care, all day long.',
+      note: 'A guide to the shape of the day, not a dosing schedule. Follow the directions printed on each label, and ask your healthcare provider if you are unsure about combining supplements.',
       slots: [
         {
-          time: 'First thing',
-          handle: 'probiotic-40-billion-with-prebiotics',
-          dose: 'One capsule',
-          why: 'Before anything else. The second FLORA capsule goes in the evening — splitting them keeps a steady supply arriving.',
-        },
-        {
           time: 'Morning',
-          handle: 'grass-fed-hydrolyzed-collagen-peptides',
-          dose: 'One level scoop',
-          why: 'Into your coffee or smoothie. Tasteless, dissolves clear — the easiest habit in the stack.',
-        },
-        {
-          time: 'Morning',
-          handle: 'nad',
-          dose: 'Two capsules with water',
-          why: 'Alongside GLOW. Morning dosing matches the energy curve and avoids feeling activated at bedtime.',
-        },
-        {
-          time: 'Before lunch',
-          handle: 'digestive-enzyme-pro-blend',
-          dose: 'One capsule',
-          why: '20–30 minutes ahead of the meal, with the second capsule before dinner. Taken afterwards it arrives behind the food.',
+          title: 'FLORA · GLOW · RENEWAL',
+          why: 'Start your day with gut, collagen and cellular wellness support.',
         },
         {
           time: 'Midday',
-          handle: 'ashwagandha-plus',
-          dose: 'Two capsules with a meal',
-          why: 'With lunch. Taking CALM in the middle of the day gets ahead of the stress rather than catching up with it.',
+          title: 'RELEASE · VITAL',
+          why: 'Complement your meals with digestive and omega-3 support.',
         },
         {
-          time: 'With lunch',
-          handle: 'omega-3-epa-180mg-dha-120mg',
-          dose: 'One softgel (of two daily)',
-          why: 'Omega-3s are fat-soluble, so food alongside them improves absorption — and it is what stops the aftertaste. Second softgel with dinner.',
+          time: 'Afternoon',
+          title: 'CALM · STILL',
+          why: 'Add stress support and relaxation to the part of the day that asks for it.',
         },
         {
-          time: 'When the day tightens',
-          handle: 'reishi-relax-gummies',
-          dose: 'One gummy',
-          why: 'Mid-afternoon for most women. The full 200mg of reishi is in a single gummy. Chew it, no water needed.',
-        },
-        {
-          time: 'Early evening',
-          handle: 'resveratrol-50-600mg',
-          dose: 'One capsule (of two daily)',
-          why: '20–30 minutes before dinner, alongside your evening skincare — protecting from the inside while you treat the outside. The first capsule goes before lunch.',
+          time: 'Evening',
+          title: 'RADIANCE',
+          why: 'Close your day with antioxidant support, right after your skincare — protecting from within while you treat the surface.',
         },
       ],
     },
     testimonials: [
       {
         stars: 5,
-        headline: 'I feel 28 again, and I am 38.',
-        body: 'Four months on the Full Ritual and my friends keep asking what I am doing differently. The answer is Aurae. This is my forever stack.',
-        author: 'Maya P.',
-        location: 'San Francisco, CA',
+        body: 'I used to think beauty was all about what I put on my skin. Aurae completely changed that perspective. Having a daily ritual that supports my body from within feels like a different kind of self-care. It’s become one of my favorite parts of the day.',
+        author: 'Seraphina V.',
       },
       {
         stars: 5,
-        headline: 'The whole day is covered.',
-        body: 'What sold me was that nothing overlaps. Morning, midday, evening, bedtime — each one has a job. It feels designed rather than upsold.',
-        author: 'Ximena R.',
-        location: 'San Antonio, TX',
+        body: 'What I love most about Aurae is that it feels like investing in myself, not chasing quick results. Eight formulas, one intentional ritual. I love knowing I’m giving my body thoughtful support from the inside out.',
+        author: 'Elowen S.',
       },
       {
         stars: 5,
-        headline: 'Cheaper than the four brands it replaced.',
-        body: 'I was running collagen, ashwagandha, melatonin and resveratrol from four different companies. One box now, better formulas, less money.',
-        author: 'Clara B.',
-        location: 'Washington, DC',
+        body: 'My approach to wellness has become so much more intentional. I love that Aurae brings beauty, gut health, energy, and overall well-being into one daily routine. It’s a reminder that feeling beautiful starts much deeper than skincare.',
+        author: 'Alessia M.',
+      },
+      {
+        stars: 5,
+        body: 'There is something empowering about being consistent with yourself. Aurae has become part of my everyday routine, and I love the philosophy behind it. Beauty isn’t something you simply apply. It’s something you nurture, nourish, and build.',
+        author: 'Ottilie B.',
       },
     ],
     finalCta: {
       headline: 'Ready for the whole ritual?',
-      sub: 'Eight formulas. One day. Everything your glow needs.',
+      sub: 'Your glow starts within.',
     },
   },
 };

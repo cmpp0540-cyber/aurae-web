@@ -35,7 +35,13 @@ export default function ReviewsSection({ testimonials, productTitle, accent }: P
           }
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div
+          className={[
+            'mt-14 grid gap-6',
+            // Four reviews under three columns strand the fourth on its own row.
+            testimonials.length === 4 ? 'sm:grid-cols-2' : 'md:grid-cols-3',
+          ].join(' ')}
+        >
           {testimonials.map((item, index) => (
             <Reveal
               key={item.author}
@@ -44,17 +50,29 @@ export default function ReviewsSection({ testimonials, productTitle, accent }: P
               className="flex flex-col rounded-2xl bg-cream p-7"
             >
               <Stars count={item.stars} />
-              <p className="mt-3 font-display text-[18px] font-semibold leading-snug">
-                &ldquo;{item.headline}&rdquo;
-              </p>
-              <p className="mt-3 flex-1 text-[14px] leading-relaxed text-espresso/70">{item.body}</p>
+              {item.headline ? (
+                <>
+                  <p className="mt-3 font-display text-[18px] font-semibold leading-snug">
+                    &ldquo;{item.headline}&rdquo;
+                  </p>
+                  <p className="mt-3 flex-1 text-[14px] leading-relaxed text-espresso/70">
+                    {item.body}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-espresso/80">
+                  &ldquo;{item.body}&rdquo;
+                </p>
+              )}
               <div className="mt-6 flex items-center gap-3 border-t border-espresso/10 pt-4">
                 <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-blush font-display text-[15px] font-bold text-coral">
                   {item.author.charAt(0)}
                 </span>
                 <span className="flex-1">
                   <span className="block text-[13px] font-semibold">{item.author}</span>
-                  <span className="block text-[11px] text-espresso/50">{item.location}</span>
+                  {item.location ? (
+                    <span className="block text-[11px] text-espresso/50">{item.location}</span>
+                  ) : null}
                 </span>
                 <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-coral">
                   Verified

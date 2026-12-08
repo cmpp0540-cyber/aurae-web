@@ -42,12 +42,15 @@ export default function RitualTimeline({ ritual, contents, accent }: Props) {
 
           <div className="space-y-8">
             {ritual.slots.map((slot, index) => {
-              const product = byHandle.get(slot.handle);
-              const itemAccent = accentFor(PRODUCT_CARD[slot.handle]?.accent);
+              // A slot without a handle covers several formulas at once, so
+              // it has no thumbnail, no link and no dose - just a time of day.
+              const card = slot.handle ? PRODUCT_CARD[slot.handle] : undefined;
+              const product = slot.handle ? byHandle.get(slot.handle) : undefined;
+              const itemAccent = accentFor(card?.accent);
               const image = product?.images[0];
 
               return (
-                <Reveal key={`${slot.time}-${slot.handle}`} as="li" delay={index * 90} className="relative pl-[70px]">
+                <Reveal key={`${slot.time}-${slot.handle ?? slot.title ?? index}`} as="li" delay={index * 90} className="relative pl-[70px]">
                   <span className="absolute left-0 top-0 grid h-[54px] w-[54px] place-items-center rounded-full border-2 border-coral/25 bg-cream font-display text-[16px] font-bold text-coral">
                     {index + 1}
                   </span>
@@ -65,7 +68,7 @@ export default function RitualTimeline({ ritual, contents, accent }: Props) {
                           <SmartImage
                             src={image.url}
                             alt={image.altText ?? product.title}
-                            accent={PRODUCT_CARD[slot.handle]?.accent}
+                            accent={card?.accent}
                             fill
                             quality={60}
                             sizes="64px"
@@ -86,11 +89,15 @@ export default function RitualTimeline({ ritual, contents, accent }: Props) {
                               {product.title}
                             </Link>
                           ) : (
-                            slot.handle
+                            <span className="uppercase tracking-[0.1em]">
+                              {slot.title ?? slot.handle}
+                            </span>
                           )}
-                          <span className="ml-3 font-sans text-[12px] font-semibold normal-case tracking-normal text-coral">
-                            {slot.dose}
-                          </span>
+                          {slot.dose ? (
+                            <span className="ml-3 font-sans text-[12px] font-semibold normal-case tracking-normal text-coral">
+                              {slot.dose}
+                            </span>
+                          ) : null}
                         </h3>
                         <p className="mt-2 text-[14px] leading-relaxed text-espresso/70">
                           {slot.why}
