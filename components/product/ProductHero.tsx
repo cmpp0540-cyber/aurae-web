@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ProductContent } from '@/content/products';
 import { accentFor } from '@/lib/accents';
-import { shortDescription } from '@/lib/format';
+import { formatPrice, shortDescription } from '@/lib/format';
 import type { AuraeProduct } from '@/lib/types';
 import Stars from '@/components/ui/Stars';
 import ProductGallery from './ProductGallery';
@@ -13,6 +13,18 @@ export default function ProductHero({ product, content }: Props) {
   const accent = accentFor(content?.accent);
   const intro = content?.intro ?? shortDescription(product.description, 3);
   const reviewCount = content?.testimonials.length ?? 0;
+
+  // Cost per day, divided out of the live price rather than written into the
+  // copy. Only products that declare `daysSupply` get the line.
+  const days = content?.daysSupply ?? 0;
+  const baseFacts = content?.quickFacts ?? [];
+  const facts =
+    days > 0
+      ? [
+          ...baseFacts,
+          `${days}-day supply · ${formatPrice(product.price / days, product.currency)} a day`,
+        ]
+      : baseFacts;
 
   return (
     <section className={['relative', accent.sectionGradient].join(' ')}>
@@ -82,9 +94,9 @@ export default function ProductHero({ product, content }: Props) {
 
           <PurchasePanel product={product} />
 
-          {content?.quickFacts?.length ? (
+          {facts.length ? (
             <ul className="mt-7 space-y-2 border-t border-espresso/10 pt-6">
-              {content.quickFacts.map((fact) => (
+              {facts.map((fact) => (
                 <li key={fact} className="flex gap-2.5 text-[13px] text-espresso/70">
                   <span aria-hidden className="text-coral">
                     ✦

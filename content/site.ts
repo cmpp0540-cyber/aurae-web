@@ -374,8 +374,8 @@ export const INSIDE_COMPARISONS: {
     product: 'RADIANCE',
     accent: 'radiance',
     subject: 'Longevity',
-    us: '50% Trans-Resveratrol from Japanese Knotweed, the most concentrated natural source.',
-    them: 'Low-purity resveratrol, commonly 25% trans-resveratrol or less.',
+    us: '600mg of resveratrol in every capsule, from Japanese knotweed root — the richest natural source of it.',
+    them: 'Resveratrol folded into a longevity blend, with no dose of its own anywhere on the label.',
   },
 ];
 
@@ -428,10 +428,10 @@ export const SCIENCE_CARDS: {
   },
   {
     glyph: '✧',
-    title: '50% Trans-Resveratrol',
-    body: 'Sourced from Polygonum cuspidatum (Japanese Knotweed) — the most concentrated natural source. Activates SIRT1 longevity genes and provides powerful antioxidant protection.',
+    title: '600mg Resveratrol',
+    body: 'Sourced from Polygonum cuspidatum (Japanese Knotweed) — the richest natural source of resveratrol. Studied as a SIRT1 activator, the sirtuin pathway tied to cellular repair, and an antioxidant in its own right.*',
     stat: '600mg',
-    statLabel: '50% trans-resveratrol',
+    statLabel: 'Resveratrol per capsule',
   },
   {
     glyph: '✤',
@@ -544,7 +544,7 @@ export const SITE_FAQS: Faq[] = [
     a: [
       'Yes. The formulas are built to complement each other rather than overlap — gut balance, skin, cellular energy, digestion, essential fats, stress, longevity and focus each support a different part of your day.',
       'A full-line day looks like this. Morning: FLORA first thing, GLOW stirred into your coffee or smoothie, and RENEWAL with water before you head out.',
-      'With meals: RELEASE as you sit down to a heavier meal, and VITAL alongside food, since a little fat helps it absorb. RADIANCE is taken twice daily, 20–30 minutes before meals. CALM goes with a meal, morning or early evening.',
+      'With meals: RELEASE as you sit down to a heavier meal, and VITAL alongside food, since a little fat helps it absorb. RADIANCE is taken once daily, 20–30 minutes before a meal. CALM goes with a meal, morning or early evening.',
       'STILL is for the moments you need to settle and concentrate — the afternoon slump, or before anything that calls for a clear head. It’s non-drowsy, so it isn’t a bedtime product.',
       'You don’t need the whole line to feel a difference. Most women start with one or two and build from there. If you’re pregnant, nursing, or taking medication, talk to your doctor before combining supplements.',
     ],

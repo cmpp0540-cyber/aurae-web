@@ -41,6 +41,16 @@ export type ProductContent = {
   intro: string;
   /** Quick facts strip under the Add to Cart button. */
   quickFacts: string[];
+  /**
+   * How many days one bottle lasts at the label's directions. Set it and the
+   * hero appends a cost-per-day line to the quick facts, divided out of the
+   * live Shopify price.
+   *
+   * It is a number rather than a written "$0.50 a day" on purpose: a price
+   * typed into copy goes stale the moment the price moves, and nobody
+   * remembers to chase it. Leave it out and no line is shown.
+   */
+  daysSupply?: number;
   benefits: Benefit[];
   ritual: { intro: string; steps: RitualStep[] };
   science: {
@@ -67,7 +77,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     quickFacts: [
       'Types 1 & 3 · grass-fed bovine',
       'Unflavoured — dissolves clear',
-      'Third-party tested every batch',
+      '20g per scoop · 18g protein',
     ],
     benefits: [
       {
@@ -189,7 +199,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         q: 'Where does the collagen come from?',
         a: [
           'Grass-fed, pasture-raised bovine hide. It is a bovine-sourced product, so it is not suitable for vegan or vegetarian diets.',
-          'Every batch is third-party tested for purity, potency and heavy metals in a GMP-certified facility in the United States.',
+          'Manufactured in a cGMP-certified facility in the United States.',
         ],
       },
       {
@@ -209,8 +219,8 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         text: 'Our tubs and scoops are made from recyclable PET — rinse, drop the cap, and it goes in the bin with your bottles.',
       },
       {
-        title: 'Certificates on request',
-        text: 'Every batch carries a certificate of analysis. Email us the lot number and we will send it.',
+        title: 'One ingredient',
+        text: 'Hydrolyzed bovine collagen peptides, and nothing else. No flavourings, sweeteners, fillers or anti-caking agents — the Other Ingredients line names the collagen and stops there.',
       },
     ],
     crossSell: {
@@ -386,14 +396,18 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
   'resveratrol-50-600mg': {
     accent: 'radiance',
     eyebrow: 'Longevity',
-    tagline: 'The longevity molecule, at a purity most brands skip.',
+    tagline: 'The longevity molecule, declared by the milligram.',
     intro:
-      'Resveratrol is the polyphenol behind the red-wine longevity headlines — except a glass of wine contains a rounding error of it. RADIANCE delivers 600mg standardised to 50% trans-resveratrol from Japanese knotweed, the most concentrated natural source there is, where most shelf brands sit at 25% or below.',
+      'Resveratrol is the polyphenol behind the red-wine longevity headlines — except a glass of wine contains a rounding error of it. RADIANCE delivers 600mg of it per capsule, extracted from the root of Japanese knotweed, the richest natural source of resveratrol there is.',
     quickFacts: [
-      '600mg · 50% trans-resveratrol',
+      '600mg resveratrol per capsule',
       'Japanese knotweed (Polygonum cuspidatum)',
-      'Vegetable capsule · twice daily',
+      'Vegetable capsule · one daily',
     ],
+    // 60 capsules at one a day. It was a 30-day bottle until the label
+    // changed to a single daily capsule, which halved the cost per day
+    // without anything on the page saying so.
+    daysSupply: 60,
     benefits: [
       {
         icon: 'star',
@@ -417,12 +431,12 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       },
     ],
     ritual: {
-      intro: 'Split across the day, and always ahead of a meal.',
+      intro: 'One capsule a day, always ahead of a meal.',
       steps: [
         {
           label: 'Step 01',
-          title: 'One capsule, twice daily',
-          text: 'Take 20–30 minutes before a meal, morning and evening. Splitting the dose keeps plasma levels steadier than one large hit.',
+          title: 'One capsule, once daily',
+          text: 'Take it 20–30 minutes before a meal. One capsule is the whole serving — there is no second dose to remember.',
         },
         {
           label: 'Step 02',
@@ -437,21 +451,21 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       ],
     },
     science: {
-      headline: 'Trans-, not cis-. Fifty percent, not fifteen.',
+      headline: 'Two isomers. Only one the research is built on.',
       body: [
-        'Resveratrol exists as two isomers and only the trans- form carries the biological activity the research is built on. A label that says "resveratrol 600mg" without naming the trans- percentage is telling you almost nothing about what you are taking.',
-        'We source from Polygonum cuspidatum — Japanese knotweed — because it is the richest natural source available, and we standardise to 50% trans-resveratrol. Mechanistically, trans-resveratrol activates SIRT1, one of the sirtuin enzymes involved in DNA repair, mitochondrial function and metabolic regulation: the same pathway calorie restriction is thought to work through.',
+        'Resveratrol exists as two isomers, and only the trans- form carries the biological activity the research is built on. Which is why the source is the first thing to ask about.',
+        'We source from Polygonum cuspidatum — Japanese knotweed — because it is the richest natural source of resveratrol available, and the panel names both of the root extracts it comes from rather than hiding them in a complex. Mechanistically, trans-resveratrol activates SIRT1, one of the sirtuin enzymes involved in DNA repair, mitochondrial function and metabolic regulation: the same pathway calorie restriction is thought to work through.',
       ],
       stats: [
-        { value: '600mg', label: 'Per daily serving' },
-        { value: '50%', label: 'Standardised trans-resveratrol' },
+        { value: '600mg', label: 'Resveratrol per capsule' },
+        { value: 'Knotweed', label: 'Richest natural source' },
         { value: 'SIRT1', label: 'Longevity pathway engaged' },
       ],
       evidence: [
         {
           claim: 'The trans- isomer is the active one',
           detail:
-            'Published resveratrol research is conducted on trans-resveratrol; standardising the percentage is what makes a dose meaningful.',
+            'Published resveratrol research is conducted on trans-resveratrol, the isomer the body responds to — which is why the source of an extract matters as much as its weight.',
         },
         {
           claim: 'A sirtuin activator',
@@ -474,13 +488,6 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         location: 'Chicago, IL',
       },
       {
-        stars: 5,
-        headline: 'Finally a label that states the trans- percentage.',
-        body: 'I read supplement labels for a living. Most hide behind "resveratrol extract". Fifty percent trans-, stated plainly, is why I bought it.',
-        author: 'Marta S.',
-        location: 'Boston, MA',
-      },
-      {
         stars: 4,
         headline: 'Quiet, not dramatic — as expected.',
         body: 'You do not feel resveratrol the way you feel caffeine. Four months in, my bloodwork is better and my skin holds colour longer. I am staying on it.',
@@ -490,16 +497,9 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     ],
     faqs: [
       {
-        q: 'Why does the trans-resveratrol percentage matter?',
-        a: [
-          'Resveratrol has two isomers, and only trans-resveratrol is biologically active in the way the research describes. A 600mg capsule at 15% trans- delivers 90mg of what you actually want.',
-          'RADIANCE is standardised to 50%, which is why we print it on the front of the label.',
-        ],
-      },
-      {
         q: 'When should I take it?',
         a: [
-          'One capsule twice daily, 20–30 minutes before a meal. Splitting morning and evening keeps levels steadier than a single dose.',
+          'One capsule daily, 20–30 minutes before a meal. That single capsule is the full 600mg serving, so a bottle lasts two months.',
         ],
       },
       {
@@ -530,8 +530,8 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         text: 'Extracted from Japanese knotweed root rather than produced synthetically.',
       },
       {
-        title: 'Purity you can verify',
-        text: 'Standardised to 50% trans-resveratrol and third-party assayed each batch — request the certificate any time.',
+        title: 'Nothing hidden in a complex',
+        text: 'Resveratrol declared at 600mg, with both knotweed extracts named on the panel rather than folded into a blend.',
       },
       {
         title: 'Vegetable capsules',
@@ -544,7 +544,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     },
     finalCta: {
       headline: 'Ready to age on your own terms?',
-      sub: '600mg at 50% trans-resveratrol. No guesswork.',
+      sub: '600mg of resveratrol, declared on the panel.',
     },
   },
 
