@@ -7,14 +7,12 @@ import TrackViewContent from '@/components/analytics/TrackViewContent';
 import TrustBar from '@/components/layout/TrustBar';
 import BenefitsSection from '@/components/product/BenefitsSection';
 import CrossSellSection from '@/components/product/CrossSellSection';
-import EvidenceSection from '@/components/product/EvidenceSection';
 import FinalCta from '@/components/product/FinalCta';
 import IngredientsSection from '@/components/product/IngredientsSection';
 import ProductFaqs from '@/components/product/ProductFaqs';
 import ProductHero from '@/components/product/ProductHero';
 import ReviewsSection from '@/components/product/ReviewsSection';
 import RitualSection from '@/components/product/RitualSection';
-import SustainabilitySection from '@/components/product/SustainabilitySection';
 
 export const revalidate = 1800;
 
@@ -93,9 +91,7 @@ export default async function ProductPage({ params }: Params) {
             productTitle={product.title}
             accent={content.accent}
           />
-          <EvidenceSection science={content.science} />
           <ProductFaqs faqs={content.faqs} productTitle={product.title} />
-          <SustainabilitySection items={content.sustainability} />
         </>
       ) : null}
 

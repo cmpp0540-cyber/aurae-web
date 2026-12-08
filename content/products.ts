@@ -803,7 +803,26 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         },
       ],
     },
-    testimonials: [],
+    testimonials: [
+      {
+        stars: 5,
+        body: 'I used to struggle with constipation and irregular digestion. FLORA has become part of my daily routine, and I love prioritizing my gut health.',
+        author: 'Aurelia W.',
+        location: 'Scottsdale, AZ',
+      },
+      {
+        stars: 5,
+        body: 'I wanted to be more consistent with my gut health. I love that FLORA combines probiotics and prebiotic fiber in one simple daily formula.',
+        author: 'Celestine H.',
+        location: 'Charleston, SC',
+      },
+      {
+        stars: 5,
+        body: 'I used to feel bloated so often, even after everyday meals. FLORA has become part of my daily routine, and I love having extra support for my gut health.',
+        author: 'Ophelia L.',
+        location: 'San Diego, CA',
+      },
+    ],
     faqs: [
       {
         q: 'How long before I feel anything?',
@@ -945,7 +964,26 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         },
       ],
     },
-    testimonials: [],
+    testimonials: [
+      {
+        stars: 5,
+        body: 'I used to feel so uncomfortably full after meals. RELEASE has become my go-to mealtime companion, and I love having six digestive enzymes in one formula.',
+        author: 'Vivienne C.',
+        location: 'Dallas, TX',
+      },
+      {
+        stars: 5,
+        body: 'Even my favorite meals sometimes left me feeling heavy and uncomfortable. I love having RELEASE as part of my routine to support the way my body breaks down food.',
+        author: 'Romilly B.',
+        location: 'Nashville, TN',
+      },
+      {
+        stars: 5,
+        body: 'I used to dread that heavy feeling after a big dinner. Now I’m much more intentional about supporting my digestion, and RELEASE has become a staple in my mealtime routine.',
+        author: 'Estelle M.',
+        location: 'Palm Beach, FL',
+      },
+    ],
     faqs: [
       {
         q: 'When exactly should I take it?',
@@ -1089,7 +1127,26 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         },
       ],
     },
-    testimonials: [],
+    testimonials: [
+      {
+        stars: 5,
+        body: 'Staying focused is essential with my busy schedule. I love making omega-3s part of my daily brain health routine.',
+        author: 'Arabella H.',
+        location: 'Austin, TX',
+      },
+      {
+        stars: 5,
+        body: 'Brain health and mental clarity have become priorities for me. VITAL makes supporting my cognitive wellness simple.',
+        author: 'Isabeau M.',
+        location: 'Seattle, WA',
+      },
+      {
+        stars: 5,
+        body: 'I want to protect my brain health for the years ahead. VITAL makes omega-3 support an easy daily habit.',
+        author: 'Evanthe B.',
+        location: 'Santa Monica, CA',
+      },
+    ],
     faqs: [
       {
         q: 'Why print 180mg when other brands advertise 1000mg?',
@@ -1232,7 +1289,26 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
         },
       ],
     },
-    testimonials: [],
+    testimonials: [
+      {
+        stars: 5,
+        body: 'My mind used to feel overwhelmed with a hundred thoughts at once. STILL has become part of my daily routine, helping me make space for calm and mental clarity.',
+        author: 'Odette S.',
+        location: 'Newport Beach, CA',
+      },
+      {
+        stars: 5,
+        body: 'I often struggled to stay focused when everything around me felt overwhelming. I love having STILL as part of my routine to support a calmer, more balanced mindset.',
+        author: 'Cosima R.',
+        location: 'Brooklyn, NY',
+      },
+      {
+        stars: 5,
+        body: 'I wanted to feel less mentally scattered and more present throughout my day. STILL fits perfectly into my routine, bringing a little more intention to how I approach each day.',
+        author: 'Theodora W.',
+        location: 'Boulder, CO',
+      },
+    ],
     faqs: [
       {
         q: 'Will STILL make me sleepy?',

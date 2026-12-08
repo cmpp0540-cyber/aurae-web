@@ -105,6 +105,23 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
         },
       ],
     },
+    testimonials: [
+      {
+        stars: 5,
+        body: 'Between work and everyday responsibilities, my mind rarely seemed to slow down. I love having CALM and STILL as part of my routine to support a calmer mindset and better focus.',
+        author: 'Margot E.',
+      },
+      {
+        stars: 5,
+        body: 'I often felt puffy and bloated, especially during stressful periods. I love making CALM and STILL part of my routine to support my overall sense of balance.',
+        author: 'Delphine A.',
+      },
+      {
+        stars: 5,
+        body: 'Some days I just needed to feel less overwhelmed and more centered. CALM and STILL are now part of my daily ritual for supporting my sense of balance and mental clarity.',
+        author: 'Florence C.',
+      },
+    ],
     finalCta: {
       headline: 'Calm you can work through.',
       sub: 'The baseline and the spike — two formulas, one ritual.',
@@ -166,6 +183,23 @@ export const BUNDLE_CONTENT: Record<string, BundleContent> = {
         },
       ],
     },
+    testimonials: [
+      {
+        stars: 5,
+        body: 'I used to struggle with bloating and irregular digestion. This duo has become an easy way to support my gut health every day.',
+        author: 'Sienna E.',
+      },
+      {
+        stars: 5,
+        body: 'I often felt uncomfortable after meals. Now I love having RELEASE and FLORA as part of my daily digestive wellness routine.',
+        author: 'Brielle K.',
+      },
+      {
+        stars: 5,
+        body: 'I wanted a more comfortable and regular bathroom routine. I love having FLORA and RELEASE as part of my daily gut health ritual.',
+        author: 'Amelie R.',
+      },
+    ],
     finalCta: {
       headline: 'Ready to stop negotiating with your stomach?',
       sub: 'Seed, feed and break down — one ritual, two formulas.',
