@@ -12,6 +12,18 @@ import {
 import type { CartLine } from '@/lib/types';
 import { track } from '@/lib/meta-pixel';
 
+/**
+ * Identity of a cart line.
+ *
+ * The variant alone is not enough: the same product bought once and bought on
+ * a subscription are two different things at two different prices, and they
+ * have to sit on separate lines. Keying by variant alone silently merged them
+ * and dropped one of the two plans.
+ */
+export function lineKey(line: { variantId: string; sellingPlanId: string | null }): string {
+  return `${line.variantId}::${line.sellingPlanId ?? 'once'}`;
+}
+
 const STORAGE_KEY = 'aurae.cart.v1';
 const DISCOUNT_KEY = 'aurae.discount.v1';
 
@@ -32,8 +44,8 @@ type CartContextValue = {
   open: () => void;
   close: () => void;
   add: (line: Omit<CartLine, 'quantity'>, quantity?: number) => void;
-  setQuantity: (variantId: string, quantity: number) => void;
-  remove: (variantId: string) => void;
+  setQuantity: (key: string, quantity: number) => void;
+  remove: (key: string) => void;
   clear: () => void;
   checkout: () => Promise<void>;
 };
@@ -46,7 +58,11 @@ function readStorage(): CartLine[] {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as CartLine[];
-    return Array.isArray(parsed) ? parsed.filter((line) => line?.variantId && line.quantity > 0) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((line) => line?.variantId && line.quantity > 0)
+      // Carts saved before subscriptions existed have no sellingPlanId.
+      .map((line) => ({ ...line, sellingPlanId: line.sellingPlanId ?? null }));
   } catch {
     return [];
   }
@@ -116,12 +132,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const add = useCallback((line: Omit<CartLine, 'quantity'>, quantity = 1) => {
     setLines((current) => {
-      const existing = current.find((item) => item.variantId === line.variantId);
+      const key = lineKey(line);
+      const existing = current.find((item) => lineKey(item) === key);
       if (existing) {
         return current.map((item) =>
-          item.variantId === line.variantId
-            ? { ...item, quantity: item.quantity + quantity }
-            : item,
+          lineKey(item) === key ? { ...item, quantity: item.quantity + quantity } : item,
         );
       }
       return [...current, { ...line, quantity }];
@@ -136,16 +151,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setIsOpen(true);
   }, []);
 
-  const setQuantity = useCallback((variantId: string, quantity: number) => {
+  const setQuantity = useCallback((key: string, quantity: number) => {
     setLines((current) =>
       quantity <= 0
-        ? current.filter((item) => item.variantId !== variantId)
-        : current.map((item) => (item.variantId === variantId ? { ...item, quantity } : item)),
+        ? current.filter((item) => lineKey(item) !== key)
+        : current.map((item) => (lineKey(item) === key ? { ...item, quantity } : item)),
     );
   }, []);
 
-  const remove = useCallback((variantId: string) => {
-    setLines((current) => current.filter((item) => item.variantId !== variantId));
+  const remove = useCallback((key: string) => {
+    setLines((current) => current.filter((item) => lineKey(item) !== key));
   }, []);
 
   const clear = useCallback(() => setLines([]), []);
@@ -161,6 +176,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           lines: current.map((line) => ({
             variantId: line.variantId,
             quantity: line.quantity,
+            sellingPlanId: line.sellingPlanId,
           })),
         }),
       });
@@ -251,6 +267,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             variantId: line.variantId,
             numericVariantId: line.numericVariantId,
             quantity: line.quantity,
+            sellingPlanId: line.sellingPlanId,
           })),
           discountCode,
         }),

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { FLAT_SHIPPING_RATE, FREE_SHIPPING_THRESHOLD } from '@/lib/config';
 import { formatPrice } from '@/lib/format';
 import SmartImage from '@/components/ui/SmartImage';
-import { useCart } from './CartProvider';
+import { lineKey, useCart } from './CartProvider';
 
 export default function CartDrawer() {
   const {
@@ -125,7 +125,7 @@ export default function CartDrawer() {
 
               <ul className="space-y-5">
                 {lines.map((line) => (
-                  <li key={line.variantId} className="flex gap-4">
+                  <li key={lineKey(line)} className="flex gap-4">
                     <Link
                       href={`${line.isBundle ? '/bundle' : '/product'}/${line.productHandle}`}
                       onClick={close}
@@ -155,7 +155,7 @@ export default function CartDrawer() {
                         </Link>
                         <button
                           type="button"
-                          onClick={() => remove(line.variantId)}
+                          onClick={() => remove(lineKey(line))}
                           aria-label={`Remove ${line.title}`}
                           className="text-[11px] uppercase tracking-[0.12em] text-espresso/40 transition-colors hover:text-coral"
                         >
@@ -173,7 +173,7 @@ export default function CartDrawer() {
                         <div className="flex items-center rounded-full border border-espresso/15">
                           <button
                             type="button"
-                            onClick={() => setQuantity(line.variantId, line.quantity - 1)}
+                            onClick={() => setQuantity(lineKey(line), line.quantity - 1)}
                             aria-label="Decrease quantity"
                             className="grid h-8 w-8 place-items-center text-[16px] leading-none text-espresso/70 transition-colors hover:text-coral"
                           >
@@ -184,7 +184,7 @@ export default function CartDrawer() {
                           </span>
                           <button
                             type="button"
-                            onClick={() => setQuantity(line.variantId, line.quantity + 1)}
+                            onClick={() => setQuantity(lineKey(line), line.quantity + 1)}
                             aria-label="Increase quantity"
                             className="grid h-8 w-8 place-items-center text-[16px] leading-none text-espresso/70 transition-colors hover:text-coral"
                           >

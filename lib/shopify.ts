@@ -126,6 +126,27 @@ const PRODUCT_FRAGMENT = /* GraphQL */ `
         }
       }
     }
+    sellingPlanGroups(first: 5) {
+      edges {
+        node {
+          sellingPlans(first: 5) {
+            edges {
+        node {
+          id
+          name
+          priceAdjustments {
+            adjustmentValue {
+              ... on SellingPlanPercentagePriceAdjustment {
+                adjustmentPercentage
+              }
+            }
+          }
+        }
+            }
+          }
+        }
+      }
+    }
     cardIngredient: metafield(namespace: "custom", key: "card_ingredient") {
       value
     }
@@ -145,9 +166,26 @@ const PRODUCT_FRAGMENT = /* GraphQL */ `
 
 type Money = { amount: string; currencyCode: string };
 
+type RawSellingPlanGroups = {
+  edges: {
+    node: {
+      sellingPlans: {
+        edges: {
+          node: {
+            id: string;
+            name: string;
+            priceAdjustments: { adjustmentValue: { adjustmentPercentage?: number } }[];
+          };
+        }[];
+      };
+    };
+  }[];
+};
+
 type RawProduct = {
   id: string;
   title: string;
+  sellingPlanGroups?: RawSellingPlanGroups;
   handle: string;
   productType: string;
   vendor: string;
@@ -203,6 +241,18 @@ export function normalizeProduct(raw: RawProduct): AuraeProduct {
   const rawCompareAt = raw.compareAtPriceRange?.minVariantPrice?.amount;
   const compareAt = rawCompareAt ? Number(rawCompareAt) : null;
 
+  // Every plan across every group. Shopify allows several; Aurae runs one.
+  const sellingPlans = (raw.sellingPlanGroups?.edges ?? [])
+    .flatMap((group) => group.node?.sellingPlans?.edges ?? [])
+    .map(({ node }) => ({
+      id: node.id,
+      name: node.name,
+      percentage:
+        node.priceAdjustments
+          ?.map((adjustment) => adjustment.adjustmentValue?.adjustmentPercentage)
+          .find((value): value is number => typeof value === 'number') ?? 0,
+    }));
+
   return {
     id: raw.id,
     numericId: numericId(raw.id),
@@ -224,6 +274,7 @@ export function normalizeProduct(raw: RawProduct): AuraeProduct {
       howToUse: raw.howToUse?.value ?? null,
       whatsInside: raw.whatsInside?.value ?? null,
     },
+    sellingPlans,
     isBundle: isBundleHandle(raw.handle, raw.productType, raw.title),
   };
 }
@@ -281,7 +332,7 @@ type CartCreateResponse = {
  * Returns null when there is no token - callers fall back to a /cart permalink.
  */
 export async function createCheckout(
-  lines: { variantId: string; quantity: number }[],
+  lines: { variantId: string; quantity: number; sellingPlanId?: string | null }[],
   discountCode?: string | null,
 ): Promise<string | null> {
   if (!lines.length) return null;
@@ -305,6 +356,8 @@ export async function createCheckout(
       lines: lines.map((line) => ({
         merchandiseId: line.variantId,
         quantity: line.quantity,
+        // Omitted, not null: a null sellingPlanId is rejected as a type error.
+        ...(line.sellingPlanId ? { sellingPlanId: line.sellingPlanId } : {}),
       })),
       discountCodes: discountCode ? [discountCode] : [],
     },
@@ -407,6 +460,11 @@ export async function previewDiscount(
 /**
  * Checkout URL that works with zero API credentials.
  * https://shop.com/cart/{variantId}:{qty},{variantId}:{qty}
+ *
+ * This form cannot carry a selling plan, so a subscription cannot survive it.
+ * Callers must treat it as a one-time-purchase fallback and keep subscriptions
+ * on the Storefront token path; selling one silently as a one-time order is
+ * worse than not selling it.
  */
 export function cartPermalink(
   lines: { numericVariantId: string; quantity: number }[],

@@ -56,6 +56,10 @@ export default function AddToCart({
       {
         variantId: chosen.id,
         numericVariantId: chosen.numericId,
+        // Every quick-add button is a one-time purchase; subscribing happens
+        // on the product page, where the shopper can see what they are signing
+        // up to.
+        sellingPlanId: null,
         productHandle: product.handle,
         title: product.title,
         subtitle: subtitle ?? product.metafields.cardIngredient ?? product.productType,

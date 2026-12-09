@@ -25,6 +25,23 @@ export type AuraeVariant = {
   availableForSale: boolean;
 };
 
+/**
+ * A Shopify subscription plan the product can be bought on.
+ *
+ * The discount comes from Shopify, never from a constant in this repo. The
+ * site once advertised 10% while Shopify's plan gave 20%: two numbers for one
+ * promise, and nothing to make them agree. Reading it from the plan means the
+ * page cannot say anything the checkout will not honour.
+ */
+export type AuraeSellingPlan = {
+  /** gid://shopify/SellingPlan/123 */
+  id: string;
+  /** e.g. "Deliver every month, 10% off" */
+  name: string;
+  /** Percent off, as Shopify states it. 0 when the plan carries no discount. */
+  percentage: number;
+};
+
 /** Raw values as stored in Shopify custom metafields. */
 export type AuraeMetafields = {
   /** e.g. "GRASS-FED COLLAGEN TYPES 1 & 3" */
@@ -55,12 +72,20 @@ export type AuraeProduct = {
   compareAtPrice: number | null;
   variants: AuraeVariant[];
   metafields: AuraeMetafields;
+  /** Subscription plans this product can be bought on; empty when it has none. */
+  sellingPlans: AuraeSellingPlan[];
   /** true for the three "Ritual" bundles */
   isBundle: boolean;
 };
 
 export type CartLine = {
   variantId: string;
+  /**
+   * Set when the shopper chose a subscription. It has to travel all the way to
+   * `cartCreate`: without it Shopify builds an ordinary one-time line, charges
+   * full price and creates no recurring delivery, however the cart is labelled.
+   */
+  sellingPlanId: string | null;
   numericVariantId: string;
   productHandle: string;
   title: string;

@@ -15,7 +15,12 @@ import { BUNDLE_ORDER, PRODUCT_ORDER } from './config';
 import { fetchAllProducts } from './shopify';
 import type { AuraeProduct, DataSource } from './types';
 
-const SNAPSHOT_PRODUCTS = snapshot.products as unknown as AuraeProduct[];
+// The cast is unchecked, so a snapshot written before a field existed would
+// hand the UI `undefined` and crash on first read. Fill in what is missing.
+const SNAPSHOT_PRODUCTS = (snapshot.products as unknown as AuraeProduct[]).map((product) => ({
+  ...product,
+  sellingPlans: product.sellingPlans ?? [],
+}));
 
 export type Catalog = {
   products: AuraeProduct[];

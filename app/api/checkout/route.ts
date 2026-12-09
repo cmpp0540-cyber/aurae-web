@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server';
 import { cartPermalink, createCheckout } from '@/lib/shopify';
 
-type Line = { variantId: string; numericVariantId: string; quantity: number };
+type Line = {
+  variantId: string;
+  numericVariantId: string;
+  quantity: number;
+  sellingPlanId?: string | null;
+};
 
 /** Same shape the discount route accepts. */
 const CODE_PATTERN = /^[A-Za-z0-9_-]{1,40}$/;
@@ -35,12 +40,26 @@ export async function POST(request: Request) {
   }
 
   const checkoutUrl = await createCheckout(
-    lines.map((line) => ({ variantId: line.variantId, quantity: line.quantity })),
+    lines.map((line) => ({
+      variantId: line.variantId,
+      quantity: line.quantity,
+      sellingPlanId: line.sellingPlanId ?? null,
+    })),
     discountCode,
   );
 
   if (checkoutUrl) {
     return NextResponse.json({ url: checkoutUrl, via: 'storefront-api' });
+  }
+
+  // The permalink cannot carry a selling plan. Falling through with one would
+  // charge full price for a line the shopper chose as a subscription, and set
+  // up no recurring delivery - a quiet overcharge. Fail loudly instead.
+  if (lines.some((line) => line.sellingPlanId)) {
+    return NextResponse.json(
+      { error: 'Subscriptions need the Storefront API; no token is configured.' },
+      { status: 503 },
+    );
   }
 
   return NextResponse.json({

@@ -25,7 +25,15 @@ export default function PurchasePanel({ product, subtitle }: Props) {
 
   const variant = product.variants[0];
   const soldOut = variant ? !variant.availableForSale : true;
-  const unitPrice = mode === 'subscribe' ? subscribePrice(product.price) : product.price;
+
+  // The plan Shopify actually has for this product. No plan, no toggle: a
+  // product page must never offer a subscription the checkout cannot create.
+  const plan = product.sellingPlans?.[0] ?? null;
+  const planPercentage = plan?.percentage ?? 0;
+  const subscribing = mode === 'subscribe' && plan !== null;
+  const unitPrice = subscribing
+    ? subscribePrice(product.price, planPercentage)
+    : product.price;
 
   const handleAdd = () => {
     if (!variant) return;
@@ -35,10 +43,10 @@ export default function PurchasePanel({ product, subtitle }: Props) {
         numericVariantId: variant.numericId,
         productHandle: product.handle,
         title: product.title,
-        subtitle:
-          mode === 'subscribe'
-            ? `Subscribe & Save ${subscribeLabel()}`
-            : (subtitle ?? product.metafields.cardIngredient ?? product.productType),
+        sellingPlanId: subscribing ? plan.id : null,
+        subtitle: subscribing
+          ? `Subscribe & Save ${subscribeLabel(planPercentage)}`
+          : (subtitle ?? product.metafields.cardIngredient ?? product.productType),
         image: product.images[0]?.url ?? null,
         price: unitPrice,
         isBundle: product.isBundle,
@@ -50,16 +58,20 @@ export default function PurchasePanel({ product, subtitle }: Props) {
   return (
     <div className="mt-8">
       {/* Purchase mode */}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className={plan ? 'grid gap-3 sm:grid-cols-2' : 'grid gap-3'}>
         {(
           [
             { key: 'once', label: 'One-time purchase', price: product.price, note: null },
-            {
-              key: 'subscribe',
-              label: 'Subscribe & Save',
-              price: subscribePrice(product.price),
-              note: `Save ${subscribeLabel()} · free shipping · cancel anytime`,
-            },
+            ...(plan
+              ? [
+                  {
+                    key: 'subscribe' as const,
+                    label: 'Subscribe & Save',
+                    price: subscribePrice(product.price, planPercentage),
+                    note: `Save ${subscribeLabel(planPercentage)} · free shipping · cancel anytime`,
+                  },
+                ]
+              : []),
           ] as const
         ).map((option) => {
           const selected = mode === option.key;

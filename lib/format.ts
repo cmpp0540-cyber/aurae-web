@@ -9,12 +9,22 @@ export function formatPrice(amount: number, currency = 'USD'): string {
 }
 
 /** Price with Subscribe & Save applied. */
-export function subscribePrice(amount: number): number {
-  return Math.round(amount * (1 - SUBSCRIBE_DISCOUNT) * 100) / 100;
+/**
+ * Price on a subscription plan.
+ *
+ * `percentage` comes from the Shopify plan itself. It falls back to the
+ * SUBSCRIBE_DISCOUNT env value only when a caller has no plan to hand, which
+ * should not happen on a product page: a number kept in this repo is how the
+ * site ended up advertising 10% while Shopify charged 20%.
+ */
+export function subscribePrice(amount: number, percentage?: number): number {
+  const rate = typeof percentage === 'number' ? percentage / 100 : SUBSCRIBE_DISCOUNT;
+  return Math.round(amount * (1 - rate) * 100) / 100;
 }
 
-export function subscribeLabel(): string {
-  return `${Math.round(SUBSCRIBE_DISCOUNT * 100)}%`;
+export function subscribeLabel(percentage?: number): string {
+  const rate = typeof percentage === 'number' ? percentage / 100 : SUBSCRIBE_DISCOUNT;
+  return `${Math.round(rate * 100)}%`;
 }
 
 /** Savings between a bundle's price and its compare-at price. */

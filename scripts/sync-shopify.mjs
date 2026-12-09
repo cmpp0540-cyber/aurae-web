@@ -89,6 +89,27 @@ const QUERY = `
               }
             }
           }
+          sellingPlanGroups(first: 5) {
+            edges {
+              node {
+                sellingPlans(first: 5) {
+                  edges {
+                    node {
+                      id
+                      name
+                      priceAdjustments {
+                        adjustmentValue {
+                          ... on SellingPlanPercentagePriceAdjustment {
+                            adjustmentPercentage
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
           cardIngredient: metafield(namespace: "custom", key: "card_ingredient") { value }
           cardDetail: metafield(namespace: "custom", key: "card_detail") { value }
           howToUse: metafield(namespace: "custom", key: "how_to_use") { value }
@@ -177,6 +198,17 @@ async function main() {
       price: Number(node.priceRange.minVariantPrice.amount),
       compareAtPrice: compareAt && compareAt > 0 ? compareAt : null,
       variants,
+      // The subscription discount lives in Shopify, not in this repo.
+      sellingPlans: (node.sellingPlanGroups?.edges ?? [])
+        .flatMap((group) => group.node?.sellingPlans?.edges ?? [])
+        .map(({ node: plan }) => ({
+          id: plan.id,
+          name: plan.name,
+          percentage:
+            plan.priceAdjustments
+              ?.map((adjustment) => adjustment.adjustmentValue?.adjustmentPercentage)
+              .find((value) => typeof value === 'number') ?? 0,
+        })),
       metafields: {
         cardIngredient: node.cardIngredient?.value ?? null,
         cardDetail: node.cardDetail?.value ?? null,
