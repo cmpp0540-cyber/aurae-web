@@ -18,9 +18,10 @@ export const SITE = {
   announcements: [
     'Free shipping over $40',
     '30-day money-back guarantee',
-    // Subscribe & Save is switched off until the storefront can actually
-    // create a subscription. Put this line back the day it can:
-    // 'Subscribe & save 10%',
+    // Static copy cannot read Shopify. This number must match the
+    // "Subscribe and save" plan in the Subscriptions app (15% as of Dec 2026);
+    // change both together or the marquee and the checkout will disagree.
+    'Subscribe & save 15%',
   ],
   supportEmail: 'hello@auraevital.com',
   nav: [
@@ -60,7 +61,7 @@ export const SITE = {
     'FDA-Registered Facility',
     'Grass-Fed & Science-Backed',
     'Clean Ingredients',
-    // 'Subscribe & Save 10%',  // off with the rest of Subscribe & Save
+    'Subscribe & Save 15%', // unrendered list; kept in step with the plan
     'Free Shipping $40+',
   ],
   footer: {
@@ -97,6 +98,11 @@ export const SITE = {
           { label: 'Shipping', href: '/#faq' },
           { label: 'Returns', href: '/#faq' },
           { label: 'Contact', href: 'mailto:hello@auraevital.com' },
+          // Shopify customer account → Subscriptions page (pause, skip, cancel).
+          {
+            label: 'Manage subscription',
+            href: 'https://account.auraevital.com/pages/6971b1a1-27f6-4c27-b8b0-3009fd3b921d',
+          },
         ],
       },
     ],
@@ -559,16 +565,15 @@ export const SITE_FAQS: Faq[] = [
       'Or RENEWAL: instead of buying NAD+ and Resveratrol separately, our 3-in-1 stack delivers NAD+ 500mg + Quercetin + 98% Resveratrol in one capsule. Plus our direct-to-consumer model means premium quality at honest prices.',
     ],
   },
-  // Switched off with the rest of Subscribe & Save. Restore it when the
-  // storefront can create a subscription - and check the discount against
-  // the Shopify plan first, because this answer states a number.
-  // {
-  //   q: 'How does Subscribe & Save work?',
-  //   a: [
-  //     'Subscribe & Save gives you 10% off every order, free shipping, and automatic monthly delivery. Pause, skip, or cancel anytime - no strings, no commitments.',
-  //     'You will get an email 3 days before each shipment so you can adjust with one click.',
-  //   ],
-  // },
+  // States the discount as a number: keep it equal to the Shopify plan.
+  {
+    q: 'How does Subscribe & Save work?',
+    a: [
+      'Subscribe & Save gives you 15% off every order of an individual formula, free shipping, and automatic monthly delivery. Pause, skip, or cancel anytime — no strings, no commitments.',
+      'Rituals are sold as one-time purchases; they already carry their own bundle discount.',
+      'To pause, skip, or cancel, sign in at account.auraevital.com with the email you ordered with and open Subscriptions. You can also use the Manage subscription link at the bottom of this page.',
+    ],
+  },
   {
     q: "What's your return policy?",
     a: [
