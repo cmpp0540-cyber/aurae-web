@@ -569,7 +569,7 @@ export const SITE_FAQS: Faq[] = [
   {
     q: 'How does Subscribe & Save work?',
     a: [
-      'Subscribe & Save gives you 15% off every order of an individual formula, free shipping, and automatic monthly delivery. Pause, skip, or cancel anytime — no strings, no commitments.',
+      'Subscribe & Save gives you 15% off every order of an individual formula, delivered automatically every month. Orders of $40 or more ship free, so subscribe to two formulas and your shipping is on us. Pause, skip, or cancel anytime — no strings, no commitments.',
       'Rituals are sold as one-time purchases; they already carry their own bundle discount.',
       'To pause, skip, or cancel, sign in at account.auraevital.com with the email you ordered with and open Subscriptions. You can also use the Manage subscription link at the bottom of this page.',
     ],

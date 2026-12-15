@@ -68,7 +68,7 @@ export default function PurchasePanel({ product, subtitle }: Props) {
                     key: 'subscribe' as const,
                     label: 'Subscribe & Save',
                     price: subscribePrice(product.price, planPercentage),
-                    note: `Save ${subscribeLabel(planPercentage)} · free shipping · cancel anytime`,
+                    note: `Save ${subscribeLabel(planPercentage)} · delivered monthly · cancel anytime`,
                   },
                 ]
               : []),
