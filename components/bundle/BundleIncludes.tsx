@@ -13,7 +13,7 @@ type Props = {
   currency: string;
 };
 
-/** What's in the box — each product with its real Shopify thumbnail. */
+/** What's included — each product with its real Shopify thumbnail. */
 export default function BundleIncludes({ contents, bundlePrice, currency }: Props) {
   if (!contents.length) return null;
 
@@ -26,7 +26,7 @@ export default function BundleIncludes({ contents, bundlePrice, currency }: Prop
         <SectionHeading
           eyebrow="What's included"
           lead={`${contents.length} formulas,`}
-          italic="one box."
+          italic="one ritual."
           subtitle="Full-size products — not samples, not travel sizes."
         />
 

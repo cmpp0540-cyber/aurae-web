@@ -586,6 +586,7 @@ export const SITE_FAQS: Faq[] = [
     a: [
       'Free standard shipping (5–7 business days) on all orders of $40 or more. Orders under $40 ship standard for a flat $4.99.',
       'We currently ship throughout the continental United States. International shipping will be available in Q3 2027.',
+      'Each formula ships from our fulfilment partner on its own, so orders with more than one product — including rituals — may arrive in separate packages, sometimes a few days apart.',
     ],
   },
   {
