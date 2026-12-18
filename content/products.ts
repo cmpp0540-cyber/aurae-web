@@ -326,17 +326,18 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     testimonials: [
       {
         stars: 5,
-        headline: 'I stopped snapping at my team.',
-        body: 'Same workload, same deadlines, completely different reaction. I did not expect a supplement to change how I run a meeting.',
-        author: 'Daniela O.',
-        location: 'Denver, CO',
+        body: 'My days can get overwhelming, and I wanted more support for stress management. CALM has become a staple in my daily routine.',
+        author: 'Vivienne S.',
       },
       {
-        stars: 4,
-        headline: 'Took three weeks, then clicked.',
-        body: 'Nothing for the first fortnight and I nearly quit. Week three the fog lifted and my energy went flat-line steady. Be patient with it.',
-        author: 'Hana W.',
-        location: 'Seattle, WA',
+        stars: 5,
+        body: 'I love that CALM goes beyond traditional ashwagandha. Its combination of vitamins D3, B6 and B12 makes it a more complete formula for overall wellness and cognitive support.',
+        author: 'Elodie L.',
+      },
+      {
+        stars: 5,
+        body: 'I used to struggle with constant cravings throughout the day and feeling bloated. I love making CALM part of my daily routine to support my stress balance and overall well-being.',
+        author: 'Seraphina C.',
       },
     ],
     faqs: [
