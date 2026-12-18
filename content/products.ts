@@ -726,7 +726,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     eyebrow: 'Gut Balance',
     tagline: 'Calm digestion. Steady energy. It starts here.',
     intro:
-      'Bloating that shows up by three in the afternoon, digestion that feels unpredictable, an immune system that catches everything going round — these usually trace back to the same place. FLORA delivers 40 billion CFU from four named strains, with the prebiotic fibre to feed them, so your gut gets what it has been asking for.',
+      'Bloating that shows up by three in the afternoon, digestion that feels unpredictable, an immune system that catches everything going round — these usually trace back to the same place. FLORA delivers 40 billion CFU of probiotics, the good bacteria that live in your gut and help it digest food and stay balanced. CFU simply counts how many live cultures you get in each serving. They come from four named strains, with the prebiotic fibre to feed them, so your gut gets what it has been asking for.',
     quickFacts: [
       '40 billion CFU · four named strains',
       'MAKTREK® Bi-Pass delivery',
@@ -887,7 +887,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     eyebrow: 'Easy Digestion',
     tagline: 'Eat the meal. Skip the aftermath.',
     intro:
-      'The heaviness an hour after dinner. The pasta that sits there. The beans and the cheese board you quietly decided were not worth it. RELEASE is one capsule taken twenty minutes before you eat — 400mg of Makzyme-Pro™ at 2,500 HUT — so your food arrives already halfway broken down and you get the meal without the afternoon that follows it.',
+      'The heaviness an hour after dinner. The pasta that sits there. The beans and the cheese board you quietly decided were not worth it. RELEASE is one capsule of digestive enzymes, the natural helpers that break food down into nutrients your body can absorb, taken twenty minutes before you eat. Each capsule carries 400mg of Makzyme-Pro™, a blend of six enzymes, at 2,500 HUT, the lab measure of how strongly they break down protein. So your food arrives already halfway broken down and you get the meal without the afternoon that follows it.',
     quickFacts: [
       'Makzyme-Pro™ 400mg · 2,500 HUT',
       '60 capsules · one twice daily',
