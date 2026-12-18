@@ -1212,7 +1212,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     eyebrow: 'Relaxed Focus',
     tagline: 'Take the edge off. Keep the afternoon.',
     intro:
-      'Three in the afternoon, shoulders up around your ears, and the thing you cannot do is get sleepy — there is still a meeting at four. STILL is reishi at 200mg with L-theanine and three calming botanicals, in a blackberry gummy you chew at your desk. One gummy carries the full 200mg.',
+      'STILL pairs 200mg of reishi with L-theanine. Reishi is a mushroom long used to help the body handle stress and let go of tension. L-theanine, the amino acid found in green tea, supports relaxed alertness: the edge comes off and your mind stays clear. Add lemon balm, passion flower and valerian, and you get calm you can feel: shoulders down, thoughts quieter, focus intact.* One blackberry gummy carries the full 200mg.',
     quickFacts: [
       'Reishi 200mg + L-theanine 25mg',
       'Pectin gummy, no gelatin',
