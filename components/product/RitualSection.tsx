@@ -95,9 +95,6 @@ export default function RitualSection({ ritual, accent, howToUse }: Props) {
               <Reveal className="mx-auto mt-14 max-w-[760px] rounded-2xl border border-coral/20 bg-cream p-7 sm:p-9">
                 <p className="u-eyebrow mb-3">Directions from the label</p>
                 <RichText value={howToUse} />
-                <p className="mt-4 text-[11px] uppercase tracking-[0.12em] text-espresso/40">
-                  Pulled live from Shopify · always matches the bottle
-                </p>
               </Reveal>
             ) : null}
           </>
