@@ -27,7 +27,6 @@ export default function IngredientsSection({ whatsInside, accent }: Props) {
           eyebrow="What's inside"
           lead="Every active,"
           italic="every dose."
-          subtitle="No proprietary blends, no unnamed milligrams. This panel is generated straight from the product record in Shopify."
         />
 
         {rows.length > 1 ? (
@@ -70,10 +69,6 @@ export default function IngredientsSection({ whatsInside, accent }: Props) {
           </Reveal>
         )}
 
-        <p className="mx-auto mt-6 max-w-[760px] text-center text-[12px] text-espresso/45">
-          Third-party tested for purity, potency and heavy metals. Certificates of analysis
-          available on request.
-        </p>
       </div>
     </section>
   );
