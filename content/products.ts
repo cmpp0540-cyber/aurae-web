@@ -490,17 +490,18 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     testimonials: [
       {
         stars: 5,
-        headline: 'The longevity stack I actually stuck with.',
-        body: 'I have tried a lot of resveratrol brands and RADIANCE actually delivers — at close to half the price of the competition. Pure quality.',
-        author: 'Jasmine K.',
-        location: 'Chicago, IL',
+        body: 'Taking care of my skin and overall wellness goes beyond skincare. I love that RADIANCE makes antioxidant support part of my daily routine.',
+        author: 'Aurelia W.',
       },
       {
-        stars: 4,
-        headline: 'Quiet, not dramatic — as expected.',
-        body: 'You do not feel resveratrol the way you feel caffeine. Four months in, my bloodwork is better and my skin holds colour longer. I am staying on it.',
-        author: 'Gabriela N.',
-        location: 'Phoenix, AZ',
+        stars: 5,
+        body: 'I wanted to be more intentional about healthy aging. RADIANCE gives me 600mg of resveratrol in one simple daily capsule.',
+        author: 'Celeste B.',
+      },
+      {
+        stars: 5,
+        body: 'Longevity and heart health are priorities for me. I love having resveratrol as part of my everyday wellness ritual.',
+        author: 'Isolde B.',
       },
     ],
     faqs: [
