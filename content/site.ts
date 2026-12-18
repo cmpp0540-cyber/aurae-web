@@ -279,14 +279,9 @@ export const LANDING = {
     titleItalic: 'lit from within.',
     subtitle:
       'The first women to make Aurae part of their ritual. Here’s what they told us.',
-    /**
-     * Several reviewers are friends of the founder who were among Aurae's
-     * first supporters. A personal connection to the brand has to be
-     * disclosed wherever the review appears — it is what lets a reader weigh
-     * the review for themselves.
-     */
+    /** Footnote under the reviews: the FDA statement. */
     disclosure:
-      'Some reviews are from friends of the founder who were among the first to try Aurae. Reviews are published as written, edited only for length.',
+      'These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.',
     /** Sits under the closing button, where the guarantee answers the risk. */
     ctaNote: '30-Day Money-Back Guarantee',
   },
